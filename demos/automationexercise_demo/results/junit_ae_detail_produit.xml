@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="57.750" timestamp="2026-12-09T10:34:58.969895+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_ae_detail_produit" name="test_open_product_detail_from_the_product_list" time="23.928" /><testcase classname="steps.test_ae_detail_produit" name="test_product_detail_page_displays_all_required_information" time="21.223"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(&quot;Price&quot;).first with timeout 5000ms&#10;  - waiting for get_by_text(&quot;Price&quot;).first&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;Website for automation practice&quot;:&#10;    - /url: /&#10;    - img &quot;Website for automation practice&quot;&#10;  - list:&#10;    - listitem:&#10;      - link &quot; Home&quot;:&#10;        - /url: /&#10;    - listitem:&#10;      - link &quot; Products&quot;:&#10;        - /url: /products&#10;[+90 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_ae_detail_produit.py:52: in see_product_price
+    expect(page.get_by_text("Price").first).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_visible" get_by_text("Price").first with timeout 5000ms
+E     - waiting for get_by_text("Price").first
+E   
+E   Aria snapshot:
+E   - banner:
+E     - link "Website for automation practice":
+E       - /url: /
+E       - img "Website for automation practice"
+E     - list:
+E       - listitem:
+E         - link " Home":
+E           - /url: /
+E       - listitem:
+E         - link " Products":
+E           - /url: /products
+E       - listitem:
+E         - link " Cart":
+E           - /url: /view_cart
+E       - listitem:
+E         - link " Signup / Login":
+E           - /url: /login
+E       - listitem:
+E         - link " Test Cases":
+E           - /url: /test_cases
+E       - listitem:
+E         - link " API Testing":
+E           - /url: /api_list
+E       - listitem:
+E         - link " Video Tutorials":
+E           - /url: https://www.youtube.com/c/AutomationExercise
+E       - listitem:
+E         - link " Contact us":
+E           - /url: /contact_us
+E   - heading "Category" [level=2]
+E   - heading " Women" [level=4]:
+E     - link " Women":
+E       - /url: "#Women"
+E   - heading " Men" [level=4]:
+E     - link " Men":
+E       - /url: "#Men"
+E   - heading " Kids" [level=4]:
+E     - link " Kids":
+E       - /url: "#Kids"
+E   - heading "Brands" [level=2]
+E   - list:
+E     - listitem:
+E       - link "(6) Polo":
+E         - /url: /brand_products/Polo
+E     - listitem:
+E       - link "(5) H&amp;M":
+E         - /url: /brand_products/H&amp;M
+E     - listitem:
+E       - link "(5) Madame":
+E         - /url: /brand_products/Madame
+E     - listitem:
+E       - link "(3) Mast &amp; Harbour":
+E         - /url: /brand_products/Mast &amp; Harbour
+E     - listitem:
+E       - link "(4) Babyhug":
+E         - /url: /brand_products/Babyhug
+E     - listitem:
+E       - link "(3) Allen Solly Junior":
+E         - /url: /brand_products/Allen Solly Junior
+E     - listitem:
+E       - link "(3) Kookie Kids":
+E         - /url: /brand_products/Kookie Kids
+E     - listitem:
+E       - link "(5) Biba":
+E         - /url: /brand_products/Biba
+E   - img "ecommerce website products"
+E   - img "ecommerce website products"
+E   - heading "Blue Top" [level=2]
+E   - paragraph: "Category: Women &gt; Tops"
+E   - img "ecommerce website products"
+E   - text: "Rs. 500 Quantity:"
+E   - spinbutton: "1"
+E   - button " Add to cart"
+E   - paragraph:
+E     - text: "Availability: In Stock"
+E     - link "In Stock Products":
+E       - img
+E       - text: In Stock Products
+E   - paragraph: "Condition: New"
+E   - paragraph: "Brand: Polo"
+E   - list:
+E     - listitem:
+E       - link "Write Your Review":
+E         - /url: "#reviews"
+E   - textbox "Your Name"
+E   - textbox "Email Address"
+E   - textbox "Add Review Here!"
+E   - button "Submit"
+E   - insertion:
+E     - heading "These are topics related to the article that might interest you" [level=2]: Discover more
+E     - link "Software Testing Services"
+E     - link "API Testing Tools"
+E     - link "Test Case Management"
+E   - contentinfo:
+E     - heading "Subscription" [level=2]
+E     - textbox "Your email address"
+E     - button ""
+E     - paragraph: Get the most recent updates from our site and be updated your self...
+E     - paragraph: Copyright © 2021 All rights reserved
+E     - insertion:
+E       - iframe</failure></testcase><testcase classname="steps.test_ae_detail_produit" name="test_add_product_to_cart_from_product_detail_page" time="12.129"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(&quot;Blue Top&quot;).first with timeout 5000ms&#10;  - waiting for get_by_text(&quot;Blue Top&quot;).first&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;Website for automation practice&quot;:&#10;    - /url: /&#10;    - img &quot;Website for automation practice&quot;&#10;  - list:&#10;    - listitem:&#10;      - link &quot; Home&quot;:&#10;        - /url: /&#10;    - listitem:&#10;      - link &quot; Products&quot;:&#10;        - /url: /products&#10;[+41 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_ae_detail_produit.py:72: in see_product_in_cart
+    expect(page.get_by_text("Blue Top").first).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_visible" get_by_text("Blue Top").first with timeout 5000ms
+E     - waiting for get_by_text("Blue Top").first
+E   
+E   Aria snapshot:
+E   - banner:
+E     - link "Website for automation practice":
+E       - /url: /
+E       - img "Website for automation practice"
+E     - list:
+E       - listitem:
+E         - link " Home":
+E           - /url: /
+E       - listitem:
+E         - link " Products":
+E           - /url: /products
+E       - listitem:
+E         - link " Cart":
+E           - /url: /view_cart
+E       - listitem:
+E         - link " Signup / Login":
+E           - /url: /login
+E       - listitem:
+E         - link " Test Cases":
+E           - /url: /test_cases
+E       - listitem:
+E         - link " API Testing":
+E           - /url: /api_list
+E       - listitem:
+E         - link " Video Tutorials":
+E           - /url: https://www.youtube.com/c/AutomationExercise
+E       - listitem:
+E         - link " Contact us":
+E           - /url: /contact_us
+E   - list:
+E     - listitem:
+E       - link "Home":
+E         - /url: /
+E     - listitem: Shopping Cart
+E   - paragraph:
+E     - text: Cart is empty! Click
+E     - link "here":
+E       - /url: /products
+E     - text: to buy products.
+E     - link "Product Sales Platform":
+E       - img
+E       - text: Product Sales Platform
+E   - contentinfo:
+E     - heading "Subscription" [level=2]
+E     - textbox "Your email address"
+E     - button ""
+E     - paragraph: Get the most recent updates from our site and be updated your self...
+E     - paragraph:
+E       - text: Copyright © 2021 All rights reserved
+E       - link "Copyright Protection Service":
+E         - img
+E         - text: Copyright Protection Service</failure></testcase></testsuite></testsuites>

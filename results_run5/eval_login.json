@@ -1,0 +1,56 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\login.md",
+  "feature": "D:\\documents\\BDD_test\\features\\login.feature",
+  "scenarios": 5,
+  "clarte": {
+    "score_regles_pct": 100.0,
+    "scenarios": [
+      {
+        "scenario": "Successful login with valid credentials",
+        "echecs": []
+      },
+      {
+        "scenario": "Login attempt with incorrect password",
+        "echecs": []
+      },
+      {
+        "scenario": "Login attempt with empty username",
+        "echecs": []
+      },
+      {
+        "scenario": "Login attempt with empty password",
+        "echecs": []
+      },
+      {
+        "scenario": "Login attempt with locked out user",
+        "echecs": []
+      }
+    ]
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 5,
+    "scenarios_reussis": 5,
+    "taux_reussite_pct": 100.0,
+    "causes_echecs": {},
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 5,
+    "criteres_couverts": 5,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 100.0,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1,
+      "AC4": 1,
+      "AC5": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

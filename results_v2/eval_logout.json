@@ -1,0 +1,48 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\logout.md",
+  "feature": "D:\\documents\\BDD_test\\features\\logout.feature",
+  "scenarios": 3,
+  "clarte": {
+    "score_regles_pct": 96.7,
+    "scenarios": [
+      {
+        "scenario": "Open navigation menu when logged in",
+        "echecs": [
+          "ordre_given_when_then"
+        ]
+      },
+      {
+        "scenario": "Logout returns to the login page",
+        "echecs": []
+      },
+      {
+        "scenario": "Accessing a protected page after logout redirects to login page",
+        "echecs": []
+      }
+    ]
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 3,
+    "scenarios_reussis": 3,
+    "taux_reussite_pct": 100.0,
+    "causes_echecs": {},
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 3,
+    "criteres_couverts": 3,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 100.0,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

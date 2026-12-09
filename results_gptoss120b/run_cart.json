@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\cart.feature",
+  "app": "saucedemo",
+  "total": 6,
+  "passed": 2,
+  "pass_rate": 0.33,
+  "scenarios": [
+    {
+      "scenario": "test_adding_one_product_increments_cart_counter_to_1",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded."
+    },
+    {
+      "scenario": "test_adding_two_different_products_increments_cart_counter_accordingly[Sauce Labs Backpack-Sauce Labs Bolt T-Shirt-2]",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_cart_displays_added_products",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Cart\") resolved to 6 elements:"
+    },
+    {
+      "scenario": "test_removing_a_product_from_product_list_decreases_cart_counter_by_1",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_removing_a_product_from_cart_page_removes_it_from_cart",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Cart\") resolved to 6 elements:"
+    },
+    {
+      "scenario": "test_from_cart_page_user_can_return_to_product_list",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Cart\") resolved to 6 elements:"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\ae_abonnement_newsletter.md",
+  "feature": "D:\\documents\\BDD_test\\features\\ae_abonnement_newsletter.feature",
+  "scenarios": 1,
+  "clarte": {
+    "score_regles_pct": 100.0,
+    "scenarios": [
+      {
+        "scenario": "Successful subscription with a valid email",
+        "echecs": []
+      }
+    ],
+    "llm_juge": {
+      "fournisseur": "groq",
+      "moyenne_sur_5": 5.0,
+      "scenarios": [
+        {
+          "name": "Successful subscription with a valid email",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Scénario limpide, sans ambiguïté et ne teste qu'un seul comportement."
+        }
+      ]
+    }
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 1,
+    "scenarios_reussis": 1,
+    "taux_reussite_pct": 100.0,
+    "causes_echecs": {},
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 1,
+    "criteres_couverts": 1,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 100.0,
+    "scenarios_par_critere": {
+      "AC1": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="47.676" timestamp="2026-12-06T19:53:18.420443+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_inventory_sort" name="test_user_sees_product_list_with_name_and_price" time="15.101"><failure message="playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.&#10;Call log:&#10;  - navigating to &quot;https://www.saucedemo.com/&quot;, waiting until &quot;load&quot;">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:10: in open_login
+    page.goto(base_url + app_config["login"]["url"])
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+.venv\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+E   Call log:
+E     - navigating to "https://www.saucedemo.com/", waiting until "load"</failure></testcase><testcase classname="steps.test_inventory_sort" name="test_sort_by_name_a_to_z" time="8.090"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_label(&quot;Sort by&quot;)">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:37: in select_from_dropdown
+    page.get_by_label(dropdown).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.
+E   Call log:
+E     - waiting for get_by_label("Sort by")</failure></testcase><testcase classname="steps.test_inventory_sort" name="test_sort_by_name_z_to_a" time="6.984"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_label(&quot;Sort by&quot;)">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:37: in select_from_dropdown
+    page.get_by_label(dropdown).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.
+E   Call log:
+E     - waiting for get_by_label("Sort by")</failure></testcase><testcase classname="steps.test_inventory_sort" name="test_sort_by_price_low_to_high" time="6.472"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_label(&quot;Sort by&quot;)">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:37: in select_from_dropdown
+    page.get_by_label(dropdown).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.
+E   Call log:
+E     - waiting for get_by_label("Sort by")</failure></testcase><testcase classname="steps.test_inventory_sort" name="test_sort_by_price_high_to_low" time="7.524"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_label(&quot;Sort by&quot;)">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:37: in select_from_dropdown
+    page.get_by_label(dropdown).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.
+E   Call log:
+E     - waiting for get_by_label("Sort by")</failure></testcase></testsuite></testsuites>

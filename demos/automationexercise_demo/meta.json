@@ -1,0 +1,18 @@
+{
+  "name": "automationexercise_demo",
+  "app": "automationexercise",
+  "url": "https://automationexercise.com",
+  "stories": [
+    "ae_connexion",
+    "ae_deconnexion",
+    "ae_recherche_de_produits",
+    "ae_panier",
+    "ae_detail_produit",
+    "ae_formulaire_de_contact",
+    "ae_abonnement_newsletter"
+  ],
+  "note": "tour de reparation automatique =1",
+  "created": "2026-12-09 11:38",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b"
+}

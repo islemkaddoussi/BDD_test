@@ -1,0 +1,113 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\cart.md",
+  "feature": "D:\\documents\\BDD_test\\features\\cart.feature",
+  "scenarios": 6,
+  "clarte": {
+    "score_regles_pct": 96.7,
+    "scenarios": [
+      {
+        "scenario": "Adding a single product updates the cart counter to 1",
+        "echecs": []
+      },
+      {
+        "scenario": "Adding two different products updates the cart counter to 2",
+        "echecs": []
+      },
+      {
+        "scenario": "Cart displays the products that were added",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Removing a product from the product list decreases the cart counter",
+        "echecs": []
+      },
+      {
+        "scenario": "Removing a product from the cart page makes it disappear from the cart",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "User can return to product list from the cart page",
+        "echecs": []
+      }
+    ],
+    "llm_juge": {
+      "fournisseur": "groq",
+      "moyenne_sur_5": 4.94,
+      "scenarios": [
+        {
+          "name": "Adding a single product updates the cart counter to 1",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Lisible, aucune ambiguïté, ne teste qu'un seul comportement."
+        },
+        {
+          "name": "Adding two different products updates the cart counter to 2",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Très clair, valeurs précises, comportement unique."
+        },
+        {
+          "name": "Cart displays the products that were added",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Scénario lisible et sans ambiguïté, vérifie uniquement l'affichage des produits."
+        },
+        {
+          "name": "Removing a product from the product list decreases the cart counter",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair et précis, teste un seul effet (décrément du compteur)."
+        },
+        {
+          "name": "Removing a product from the cart page makes it disappear from the cart",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 4,
+          "commentaire": "Clair mais vérifie deux résultats (disparition du produit et compteur à 0), donc moins atomique."
+        },
+        {
+          "name": "User can return to product list from the cart page",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Très lisible, pas d’ambiguïté, ne teste qu'une navigation."
+        }
+      ]
+    }
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 6,
+    "scenarios_reussis": 6,
+    "taux_reussite_pct": 100.0,
+    "causes_echecs": {},
+    "essais_generation_scenarios": 2,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 6,
+    "criteres_couverts": 6,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 100.0,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1,
+      "AC4": 1,
+      "AC5": 1,
+      "AC6": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

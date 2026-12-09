@@ -1,0 +1,58 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\deconnexion.md",
+  "feature": "D:\\documents\\BDD_test\\features\\deconnexion.feature",
+  "scenarios": 3,
+  "clarte": {
+    "score_regles_pct": 73.3,
+    "scenarios": [
+      {
+        "scenario": "User logs out from the inventory page",
+        "echecs": [
+          "ordre_given_when_then",
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "User logs out from the cart page",
+        "echecs": [
+          "ordre_given_when_then",
+          "longueur_3_a_8_steps",
+          "au_plus_3_then"
+        ]
+      },
+      {
+        "scenario": "User logs out from the checkout step one page",
+        "echecs": [
+          "ordre_given_when_then",
+          "longueur_3_a_8_steps",
+          "au_plus_3_then"
+        ]
+      }
+    ],
+    "llm_juge": {
+      "erreur": "LLMError: Groq : limite de requêtes atteinte (429), attente demandée ~395 s (limite JOURNALIÈRE : changez de modèle ou de fournisseur). {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwvpx8wgez6rcbs0gnxww5ay` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199132, Requested 1781. Please try again in 6m34.415999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+    }
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 3,
+    "scenarios_reussis": 3,
+    "taux_reussite_pct": 100.0,
+    "causes_echecs": {},
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 1,
+    "criteres_couverts": 1,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 100.0,
+    "scenarios_par_critere": {
+      "AC1": 3
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

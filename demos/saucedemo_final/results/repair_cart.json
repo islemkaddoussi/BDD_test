@@ -1,0 +1,12 @@
+{
+  "avant_pct": 0.0,
+  "tours": 1,
+  "historique": [
+    {
+      "tour": 1,
+      "reussis_avant": 0,
+      "reussis_apres": 6
+    }
+  ],
+  "apres_pct": 100.0
+}

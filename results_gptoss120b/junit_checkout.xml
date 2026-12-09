@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="42.421" timestamp="2026-12-06T20:23:38.213289+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_checkout" name="test_successful_checkout_with_valid_information" time="6.428"><failure message="playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.&#10;Call log:&#10;  - navigating to &quot;https://www.saucedemo.com/&quot;, waiting until &quot;load&quot;">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_checkout.py:10: in login
+    page.goto(base_url + app_config["login"]["url"])
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+.venv\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+E   Call log:
+E     - navigating to "https://www.saucedemo.com/", waiting until "load"</failure></testcase><testcase classname="steps.test_checkout" name="test_missing_first_name_shows_error" time="7.675"><failure message="AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'&#10;Actual value: https://www.saucedemo.com/inventory.html &#10;Call log:&#10;  - Expect &quot;to_have_url&quot; with timeout 5000ms&#10;    13 × locator resolved to &lt;html lang=&quot;en&quot;&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;https://www.saucedemo.com/inventory.html&quot;&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - button &quot;Open Menu&quot;&#10;  - img &quot;Open Menu&quot;&#10;  - text: Swag Labs&#10;  - button &quot;Cart, empty&quot;&#10;  - text: Products Name (A to Z)&#10;  - combobox &quot;Sort products&quot;:&#10;[+47 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_checkout.py:14: in login
+    expect(page).to_have_url(base_url.rstrip("/") + "/inventory")
+E   AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'
+E   Actual value: https://www.saucedemo.com/inventory.html 
+E   Call log:
+E     - Expect "to_have_url" with timeout 5000ms
+E       13 × locator resolved to &lt;html lang="en"&gt;…&lt;/html&gt;
+E          - unexpected value "https://www.saucedemo.com/inventory.html"
+E   
+E   Aria snapshot:
+E   - banner:
+E     - button "Open Menu"
+E     - img "Open Menu"
+E     - text: Swag Labs
+E     - button "Cart, empty"
+E     - text: Products Name (A to Z)
+E     - combobox "Sort products":
+E       - option "Name (A to Z)" [selected]
+E       - option "Name (Z to A)"
+E       - option "Price (low to high)"
+E       - option "Price (high to low)"
+E   - main:
+E     - button "View details for Sauce Labs Backpack":
+E       - img "Sauce Labs Backpack"
+E     - button "View details for Sauce Labs Backpack": Sauce Labs Backpack
+E     - text: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bike Light":
+E       - img "Sauce Labs Bike Light"
+E     - button "View details for Sauce Labs Bike Light": Sauce Labs Bike Light
+E     - text: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included. $9.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bolt T-Shirt":
+E       - img "Sauce Labs Bolt T-Shirt"
+E     - button "View details for Sauce Labs Bolt T-Shirt": Sauce Labs Bolt T-Shirt
+E     - text: Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt. $15.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Fleece Jacket":
+E       - img "Sauce Labs Fleece Jacket"
+E     - button "View details for Sauce Labs Fleece Jacket": Sauce Labs Fleece Jacket
+E     - text: It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office. $49.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Onesie":
+E       - img "Sauce Labs Onesie"
+E     - button "View details for Sauce Labs Onesie": Sauce Labs Onesie
+E     - text: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel. $7.99
+E     - button "Add to cart"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)":
+E       - img "Test.allTheThings() T-Shirt (Red)"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)": Test.allTheThings() T-Shirt (Red)
+E     - text: This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton. $15.99
+E     - button "Add to cart"
+E   - contentinfo:
+E     - list:
+E       - listitem:
+E         - link "X":
+E           - /url: https://x.com/saucelabs
+E       - listitem:
+E         - link "Facebook":
+E           - /url: https://www.facebook.com/saucelabs
+E       - listitem:
+E         - link "LinkedIn":
+E           - /url: https://www.linkedin.com/company/sauce-labs/
+E     - text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy</failure></testcase><testcase classname="steps.test_checkout" name="test_missing_last_name_shows_error" time="6.335"><failure message="AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'&#10;Actual value: https://www.saucedemo.com/inventory.html &#10;Call log:&#10;  - Expect &quot;to_have_url&quot; with timeout 5000ms&#10;    13 × locator resolved to &lt;html lang=&quot;en&quot;&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;https://www.saucedemo.com/inventory.html&quot;&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - button &quot;Open Menu&quot;&#10;  - img &quot;Open Menu&quot;&#10;  - text: Swag Labs&#10;  - button &quot;Cart, empty&quot;&#10;  - text: Products Name (A to Z)&#10;  - combobox &quot;Sort products&quot;:&#10;[+47 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_checkout.py:14: in login
+    expect(page).to_have_url(base_url.rstrip("/") + "/inventory")
+E   AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'
+E   Actual value: https://www.saucedemo.com/inventory.html 
+E   Call log:
+E     - Expect "to_have_url" with timeout 5000ms
+E       13 × locator resolved to &lt;html lang="en"&gt;…&lt;/html&gt;
+E          - unexpected value "https://www.saucedemo.com/inventory.html"
+E   
+E   Aria snapshot:
+E   - banner:
+E     - button "Open Menu"
+E     - img "Open Menu"
+E     - text: Swag Labs
+E     - button "Cart, empty"
+E     - text: Products Name (A to Z)
+E     - combobox "Sort products":
+E       - option "Name (A to Z)" [selected]
+E       - option "Name (Z to A)"
+E       - option "Price (low to high)"
+E       - option "Price (high to low)"
+E   - main:
+E     - button "View details for Sauce Labs Backpack":
+E       - img "Sauce Labs Backpack"
+E     - button "View details for Sauce Labs Backpack": Sauce Labs Backpack
+E     - text: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bike Light":
+E       - img "Sauce Labs Bike Light"
+E     - button "View details for Sauce Labs Bike Light": Sauce Labs Bike Light
+E     - text: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included. $9.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bolt T-Shirt":
+E       - img "Sauce Labs Bolt T-Shirt"
+E     - button "View details for Sauce Labs Bolt T-Shirt": Sauce Labs Bolt T-Shirt
+E     - text: Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt. $15.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Fleece Jacket":
+E       - img "Sauce Labs Fleece Jacket"
+E     - button "View details for Sauce Labs Fleece Jacket": Sauce Labs Fleece Jacket
+E     - text: It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office. $49.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Onesie":
+E       - img "Sauce Labs Onesie"
+E     - button "View details for Sauce Labs Onesie": Sauce Labs Onesie
+E     - text: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel. $7.99
+E     - button "Add to cart"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)":
+E       - img "Test.allTheThings() T-Shirt (Red)"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)": Test.allTheThings() T-Shirt (Red)
+E     - text: This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton. $15.99
+E     - button "Add to cart"
+E   - contentinfo:
+E     - list:
+E       - listitem:
+E         - link "X":
+E           - /url: https://x.com/saucelabs
+E       - listitem:
+E         - link "Facebook":
+E           - /url: https://www.facebook.com/saucelabs
+E       - listitem:
+E         - link "LinkedIn":
+E           - /url: https://www.linkedin.com/company/sauce-labs/
+E     - text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy</failure></testcase><testcase classname="steps.test_checkout" name="test_missing_postal_code_shows_error" time="6.403"><failure message="AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'&#10;Actual value: https://www.saucedemo.com/inventory.html &#10;Call log:&#10;  - Expect &quot;to_have_url&quot; with timeout 5000ms&#10;    13 × locator resolved to &lt;html lang=&quot;en&quot;&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;https://www.saucedemo.com/inventory.html&quot;&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - button &quot;Open Menu&quot;&#10;  - img &quot;Open Menu&quot;&#10;  - text: Swag Labs&#10;  - button &quot;Cart, empty&quot;&#10;  - text: Products Name (A to Z)&#10;  - combobox &quot;Sort products&quot;:&#10;[+47 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_checkout.py:14: in login
+    expect(page).to_have_url(base_url.rstrip("/") + "/inventory")
+E   AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'
+E   Actual value: https://www.saucedemo.com/inventory.html 
+E   Call log:
+E     - Expect "to_have_url" with timeout 5000ms
+E       13 × locator resolved to &lt;html lang="en"&gt;…&lt;/html&gt;
+E          - unexpected value "https://www.saucedemo.com/inventory.html"
+E   
+E   Aria snapshot:
+E   - banner:
+E     - button "Open Menu"
+E     - img "Open Menu"
+E     - text: Swag Labs
+E     - button "Cart, empty"
+E     - text: Products Name (A to Z)
+E     - combobox "Sort products":
+E       - option "Name (A to Z)" [selected]
+E       - option "Name (Z to A)"
+E       - option "Price (low to high)"
+E       - option "Price (high to low)"
+E   - main:
+E     - button "View details for Sauce Labs Backpack":
+E       - img "Sauce Labs Backpack"
+E     - button "View details for Sauce Labs Backpack": Sauce Labs Backpack
+E     - text: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bike Light":
+E       - img "Sauce Labs Bike Light"
+E     - button "View details for Sauce Labs Bike Light": Sauce Labs Bike Light
+E     - text: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included. $9.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bolt T-Shirt":
+E       - img "Sauce Labs Bolt T-Shirt"
+E     - button "View details for Sauce Labs Bolt T-Shirt": Sauce Labs Bolt T-Shirt
+E     - text: Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt. $15.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Fleece Jacket":
+E       - img "Sauce Labs Fleece Jacket"
+E     - button "View details for Sauce Labs Fleece Jacket": Sauce Labs Fleece Jacket
+E     - text: It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office. $49.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Onesie":
+E       - img "Sauce Labs Onesie"
+E     - button "View details for Sauce Labs Onesie": Sauce Labs Onesie
+E     - text: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel. $7.99
+E     - button "Add to cart"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)":
+E       - img "Test.allTheThings() T-Shirt (Red)"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)": Test.allTheThings() T-Shirt (Red)
+E     - text: This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton. $15.99
+E     - button "Add to cart"
+E   - contentinfo:
+E     - list:
+E       - listitem:
+E         - link "X":
+E           - /url: https://x.com/saucelabs
+E       - listitem:
+E         - link "Facebook":
+E           - /url: https://www.facebook.com/saucelabs
+E       - listitem:
+E         - link "LinkedIn":
+E           - /url: https://www.linkedin.com/company/sauce-labs/
+E     - text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy</failure></testcase><testcase classname="steps.test_checkout" name="test_finalize_order_from_overview" time="6.493"><failure message="AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'&#10;Actual value: https://www.saucedemo.com/inventory.html &#10;Call log:&#10;  - Expect &quot;to_have_url&quot; with timeout 5000ms&#10;    13 × locator resolved to &lt;html lang=&quot;en&quot;&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;https://www.saucedemo.com/inventory.html&quot;&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - button &quot;Open Menu&quot;&#10;  - img &quot;Open Menu&quot;&#10;  - text: Swag Labs&#10;  - button &quot;Cart, empty&quot;&#10;  - text: Products Name (A to Z)&#10;  - combobox &quot;Sort products&quot;:&#10;[+47 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_checkout.py:14: in login
+    expect(page).to_have_url(base_url.rstrip("/") + "/inventory")
+E   AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'
+E   Actual value: https://www.saucedemo.com/inventory.html 
+E   Call log:
+E     - Expect "to_have_url" with timeout 5000ms
+E       13 × locator resolved to &lt;html lang="en"&gt;…&lt;/html&gt;
+E          - unexpected value "https://www.saucedemo.com/inventory.html"
+E   
+E   Aria snapshot:
+E   - banner:
+E     - button "Open Menu"
+E     - img "Open Menu"
+E     - text: Swag Labs
+E     - button "Cart, empty"
+E     - text: Products Name (A to Z)
+E     - combobox "Sort products":
+E       - option "Name (A to Z)" [selected]
+E       - option "Name (Z to A)"
+E       - option "Price (low to high)"
+E       - option "Price (high to low)"
+E   - main:
+E     - button "View details for Sauce Labs Backpack":
+E       - img "Sauce Labs Backpack"
+E     - button "View details for Sauce Labs Backpack": Sauce Labs Backpack
+E     - text: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bike Light":
+E       - img "Sauce Labs Bike Light"
+E     - button "View details for Sauce Labs Bike Light": Sauce Labs Bike Light
+E     - text: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included. $9.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bolt T-Shirt":
+E       - img "Sauce Labs Bolt T-Shirt"
+E     - button "View details for Sauce Labs Bolt T-Shirt": Sauce Labs Bolt T-Shirt
+E     - text: Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt. $15.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Fleece Jacket":
+E       - img "Sauce Labs Fleece Jacket"
+E     - button "View details for Sauce Labs Fleece Jacket": Sauce Labs Fleece Jacket
+E     - text: It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office. $49.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Onesie":
+E       - img "Sauce Labs Onesie"
+E     - button "View details for Sauce Labs Onesie": Sauce Labs Onesie
+E     - text: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel. $7.99
+E     - button "Add to cart"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)":
+E       - img "Test.allTheThings() T-Shirt (Red)"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)": Test.allTheThings() T-Shirt (Red)
+E     - text: This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton. $15.99
+E     - button "Add to cart"
+E   - contentinfo:
+E     - list:
+E       - listitem:
+E         - link "X":
+E           - /url: https://x.com/saucelabs
+E       - listitem:
+E         - link "Facebook":
+E           - /url: https://www.facebook.com/saucelabs
+E       - listitem:
+E         - link "LinkedIn":
+E           - /url: https://www.linkedin.com/company/sauce-labs/
+E     - text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy</failure></testcase><testcase classname="steps.test_checkout" name="test_cancel_checkout_and_return_to_cart" time="7.058"><failure message="AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'&#10;Actual value: https://www.saucedemo.com/inventory.html &#10;Call log:&#10;  - Expect &quot;to_have_url&quot; with timeout 5000ms&#10;    13 × locator resolved to &lt;html lang=&quot;en&quot;&gt;…&lt;/html&gt;&#10;       - unexpected value &quot;https://www.saucedemo.com/inventory.html&quot;&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - button &quot;Open Menu&quot;&#10;  - img &quot;Open Menu&quot;&#10;  - text: Swag Labs&#10;  - button &quot;Cart, empty&quot;&#10;  - text: Products Name (A to Z)&#10;  - combobox &quot;Sort products&quot;:&#10;[+47 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_checkout.py:14: in login
+    expect(page).to_have_url(base_url.rstrip("/") + "/inventory")
+E   AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'
+E   Actual value: https://www.saucedemo.com/inventory.html 
+E   Call log:
+E     - Expect "to_have_url" with timeout 5000ms
+E       13 × locator resolved to &lt;html lang="en"&gt;…&lt;/html&gt;
+E          - unexpected value "https://www.saucedemo.com/inventory.html"
+E   
+E   Aria snapshot:
+E   - banner:
+E     - button "Open Menu"
+E     - img "Open Menu"
+E     - text: Swag Labs
+E     - button "Cart, empty"
+E     - text: Products Name (A to Z)
+E     - combobox "Sort products":
+E       - option "Name (A to Z)" [selected]
+E       - option "Name (Z to A)"
+E       - option "Price (low to high)"
+E       - option "Price (high to low)"
+E   - main:
+E     - button "View details for Sauce Labs Backpack":
+E       - img "Sauce Labs Backpack"
+E     - button "View details for Sauce Labs Backpack": Sauce Labs Backpack
+E     - text: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection. $29.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bike Light":
+E       - img "Sauce Labs Bike Light"
+E     - button "View details for Sauce Labs Bike Light": Sauce Labs Bike Light
+E     - text: A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included. $9.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Bolt T-Shirt":
+E       - img "Sauce Labs Bolt T-Shirt"
+E     - button "View details for Sauce Labs Bolt T-Shirt": Sauce Labs Bolt T-Shirt
+E     - text: Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt. $15.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Fleece Jacket":
+E       - img "Sauce Labs Fleece Jacket"
+E     - button "View details for Sauce Labs Fleece Jacket": Sauce Labs Fleece Jacket
+E     - text: It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office. $49.99
+E     - button "Add to cart"
+E     - button "View details for Sauce Labs Onesie":
+E       - img "Sauce Labs Onesie"
+E     - button "View details for Sauce Labs Onesie": Sauce Labs Onesie
+E     - text: Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel. $7.99
+E     - button "Add to cart"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)":
+E       - img "Test.allTheThings() T-Shirt (Red)"
+E     - button "View details for Test.allTheThings() T-Shirt (Red)": Test.allTheThings() T-Shirt (Red)
+E     - text: This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton. $15.99
+E     - button "Add to cart"
+E   - contentinfo:
+E     - list:
+E       - listitem:
+E         - link "X":
+E           - /url: https://x.com/saucelabs
+E       - listitem:
+E         - link "Facebook":
+E           - /url: https://www.facebook.com/saucelabs
+E       - listitem:
+E         - link "LinkedIn":
+E           - /url: https://www.linkedin.com/company/sauce-labs/
+E     - text: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\inventory_sort.feature",
+  "app": "saucedemo",
+  "total": 6,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "scenarios": [
+    {
+      "scenario": "test_view_product_list_with_name_and_price",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_sort_products_by_name_a_to_z",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_sort_products_by_name_z_to_a",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_sort_products_by_price_low_to_high",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_sort_products_by_price_high_to_low",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_locked_user_cannot_log_in",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    }
+  ]
+}

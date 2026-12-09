@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\checkout.feature",
+  "app": "saucedemo",
+  "total": 6,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "scenarios": [
+    {
+      "scenario": "test_finaliser_la_commande_avec_des_informations_valides",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Add to cart\") resolved to 6 elements:"
+    },
+    {
+      "scenario": "test_valider_la_commande_avec_un_prénom_vide",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Add to cart\") resolved to 6 elements:"
+    },
+    {
+      "scenario": "test_valider_la_commande_avec_un_nom_vide",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Add to cart\") resolved to 6 elements:"
+    },
+    {
+      "scenario": "test_valider_la_commande_avec_un_code_postal_vide",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Add to cart\") resolved to 6 elements:"
+    },
+    {
+      "scenario": "test_finaliser_la_commande_depuis_le_récapitulatif",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Add to cart\") resolved to 6 elements:"
+    },
+    {
+      "scenario": "test_annuler_la_saisie_des_informations_de_livraison",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(\"button\", name=\"Add to cart\") resolved to 6 elements:"
+    }
+  ]
+}

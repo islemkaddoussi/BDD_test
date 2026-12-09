@@ -1,0 +1,27 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\ae_deconnexion.feature",
+  "app": "automationexercise",
+  "total": 3,
+  "passed": 3,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "test_return_to_login_page_after_logout",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_signup__login_link_is_visible_after_logout",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_logged_in_as_text_disappears_after_logout",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    }
+  ]
+}

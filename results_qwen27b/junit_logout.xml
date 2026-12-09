@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="11.630" timestamp="2026-12-06T20:29:48.527207+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_logout" name="test_ouvrir_le_menu_de_navigation" time="2.158" /><testcase classname="steps.test_logout" name="test_se_déconnecter_via_le_menu" time="6.265"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;link&quot;, name=&quot;Logout&quot;)">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_logout.py:33: in choose_logout_option
+    page.get_by_role("link", name="Logout").click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded.
+E   Call log:
+E     - waiting for get_by_role("link", name="Logout")</failure></testcase><testcase classname="steps.test_logout" name="test_accès_direct_aux_produits_après_déconnexion" time="2.227"><failure message="AssertionError: assert 'https://www....nventory.html' == 'https://www.saucedemo.com'&#10;  &#10;  - https://www.saucedemo.com&#10;  + https://www.saucedemo.com/inventory.html&#10;  ?                          +++++++++++++++">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_logout.py:38: in redirected_to_login_page
+    assert page.url.rstrip("/") == (base_url + app_config["login"]["url"]).rstrip("/")
+E   AssertionError: assert 'https://www....nventory.html' == 'https://www.saucedemo.com'
+E     
+E     - https://www.saucedemo.com
+E     + https://www.saucedemo.com/inventory.html
+E     ?                          +++++++++++++++</failure></testcase></testsuite></testsuites>

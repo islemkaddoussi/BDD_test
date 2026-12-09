@@ -1,0 +1,32 @@
+{
+  "story": "ae_detail_produit",
+  "scenarios": [
+    {
+      "scenario": "Open product detail from the product list",
+      "step": "I see the label \"Brand\"",
+      "mutated": true,
+      "statut": "détecté",
+      "cause": ""
+    },
+    {
+      "scenario": "Product detail page displays all required information",
+      "step": null,
+      "mutated": false,
+      "statut": "non mutable",
+      "cause": ""
+    },
+    {
+      "scenario": "Add product to cart from product detail page",
+      "step": null,
+      "mutated": false,
+      "statut": "non mutable",
+      "cause": ""
+    }
+  ],
+  "mutables": 1,
+  "detectes": 1,
+  "survivants": 0,
+  "indetermines": 0,
+  "non_applicables": 0,
+  "score_pct": 100.0
+}

@@ -1,0 +1,24 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\logout.feature",
+  "app": "saucedemo",
+  "total": 3,
+  "passed": 1,
+  "pass_rate": 0.33,
+  "scenarios": [
+    {
+      "scenario": "test_ouvrir_le_menu_de_navigation",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_se_déconnecter_via_le_menu",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 5000ms exceeded."
+    },
+    {
+      "scenario": "test_accès_direct_aux_produits_après_déconnexion",
+      "status": "échoué",
+      "cause": "AssertionError: assert 'https://www....nventory.html' == 'https://www.saucedemo.com'"
+    }
+  ]
+}

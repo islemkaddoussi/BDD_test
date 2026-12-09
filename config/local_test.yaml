@@ -1,0 +1,12 @@
+name: local_test
+base_url: "http://localhost:8765"
+login:
+  url: "/index.html"
+  username_field: "Username"
+  password_field: "Password"
+  submit_button: "Login"
+  username: "alice"
+  password: "secret"
+pages_to_discover:
+  - "/products.html"
+  - "/cart.html"

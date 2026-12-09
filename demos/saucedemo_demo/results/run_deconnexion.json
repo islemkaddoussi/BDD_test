@@ -1,0 +1,27 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\deconnexion.feature",
+  "app": "saucedemo",
+  "total": 3,
+  "passed": 3,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "test_user_logs_out_from_the_inventory_page",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_user_logs_out_from_the_cart_page",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_user_logs_out_from_the_checkout_step_one_page",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    }
+  ]
+}

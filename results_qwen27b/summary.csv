@@ -1,0 +1,4 @@
+﻿story,statut,scenarios,clarte_regles_pct,clarte_juge_sur_5,steps_definis_pct,taux_reussite_pct,couverture_pct,couverture_verifiee_pct,essais_scenarios,essais_steps,causes_echecs,erreur
+checkout,ok,6,100.0,,100.0,0.0,100.0,0.0,1,1,6 x élément introuvable ou ambigu / attente dépassée,
+inventory_sort,ok,5,100.0,,100.0,20.0,100.0,20.0,1,1,4 x élément introuvable ou ambigu / attente dépassée,
+logout,ok,3,100.0,,100.0,33.0,100.0,33.3,1,1,1 x élément introuvable ou ambigu / attente dépassée; 1 x assertion fausse,

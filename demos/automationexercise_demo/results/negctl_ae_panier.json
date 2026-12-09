@@ -1,0 +1,53 @@
+{
+  "story": "ae_panier",
+  "scenarios": [
+    {
+      "scenario": "Adding a product shows confirmation modal",
+      "step": "I see the message \"Your product has been added to cart.\"",
+      "mutated": true,
+      "statut": "détecté",
+      "cause": ""
+    },
+    {
+      "scenario": "Viewing cart from confirmation modal displays the added product",
+      "step": "I am on the \"Automation Exercise - Checkout\" page",
+      "mutated": true,
+      "statut": "détecté",
+      "cause": ""
+    },
+    {
+      "scenario": "Continuing shopping from confirmation modal returns to product page",
+      "step": "I remain on the \"Automation Exercise - Product Details\" page",
+      "mutated": true,
+      "statut": "détecté",
+      "cause": ""
+    },
+    {
+      "scenario": "Adding two different products results in two items in the cart",
+      "step": "I am on the \"Automation Exercise - Checkout\" page",
+      "mutated": true,
+      "statut": "indéterminé",
+      "cause": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded."
+    },
+    {
+      "scenario": "Removing a product from the cart makes it disappear",
+      "step": null,
+      "mutated": false,
+      "statut": "non mutable",
+      "cause": ""
+    },
+    {
+      "scenario": "Empty cart displays appropriate message",
+      "step": "I see the message \"Cart is empty!\"",
+      "mutated": true,
+      "statut": "détecté",
+      "cause": ""
+    }
+  ],
+  "mutables": 5,
+  "detectes": 4,
+  "survivants": 0,
+  "indetermines": 1,
+  "non_applicables": 0,
+  "score_pct": 80.0
+}

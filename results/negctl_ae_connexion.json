@@ -1,0 +1,46 @@
+{
+  "story": "ae_connexion",
+  "scenarios": [
+    {
+      "scenario": "Successful login with valid credentials",
+      "step": "I see the text \"Logged in as\" in the navigation bar",
+      "mutated": true,
+      "statut": "détecté",
+      "cause": ""
+    },
+    {
+      "scenario": "Logout link is visible after successful login",
+      "step": "I see the link \"Logout\"",
+      "mutated": true,
+      "statut": "indéterminé",
+      "cause": "KeyError: 'valid_user'"
+    },
+    {
+      "scenario": "Login fails with incorrect password",
+      "step": "I remain on the \"Signup / Login\" page",
+      "mutated": true,
+      "statut": "non applicable",
+      "cause": ""
+    },
+    {
+      "scenario": "Login fails with non‑existent email",
+      "step": "I remain on the \"Signup / Login\" page",
+      "mutated": true,
+      "statut": "non applicable",
+      "cause": ""
+    },
+    {
+      "scenario": "Login attempt with both fields empty",
+      "step": "I remain on the \"Signup / Login\" page",
+      "mutated": true,
+      "statut": "non applicable",
+      "cause": ""
+    }
+  ],
+  "mutables": 2,
+  "detectes": 1,
+  "survivants": 0,
+  "indetermines": 1,
+  "non_applicables": 3,
+  "score_pct": 50.0
+}

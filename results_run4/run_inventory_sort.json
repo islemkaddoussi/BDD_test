@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\inventory_sort.feature",
+  "app": "saucedemo",
+  "total": 5,
+  "passed": 5,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "test_logged_user_sees_product_list_with_name_and_price",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_sort_products_by_name_a_to_z",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_sort_products_by_name_z_to_a",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_sort_products_by_price_low_to_high",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_sort_products_by_price_high_to_low",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\checkout.feature",
+  "app": "saucedemo",
+  "total": 6,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "scenarios": [
+    {
+      "scenario": "test_proceed_to_order_summary_with_valid_delivery_information",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_missing_first_name_shows_an_error",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_missing_last_name_shows_an_error",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_missing_postal_code_shows_an_error",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_finalize_order_from_summary_and_see_confirmation",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    },
+    {
+      "scenario": "test_cancel_from_delivery_information_and_return_to_cart",
+      "status": "échoué",
+      "cause": "file D:\\documents\\BDD_test\\.venv\\Lib\\site-packages\\pytest_bdd\\scenario.py, line 303"
+    }
+  ]
+}

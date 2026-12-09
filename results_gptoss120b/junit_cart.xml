@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="6" time="33.055" timestamp="2026-12-02T17:36:04.571352+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_cart" name="test_adding_one_product_increments_cart_counter_to_1" time="19.073"><failure message="playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.&#10;Call log:&#10;  - navigating to &quot;https://www.saucedemo.com/&quot;, waiting until &quot;load&quot;">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_cart.py:11: in login
+    page.goto(base_url + login_url)
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:18561: in goto
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\page.py:600: in goto
+    return await self._main_frame.goto(
+.venv\Lib\site-packages\playwright\_impl\frame.py:217: in goto
+    await self._channel.goto(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded.
+E   Call log:
+E     - navigating to "https://www.saucedemo.com/", waiting until "load"</failure></testcase><testcase classname="steps.test_cart" name="test_adding_two_different_products_increments_cart_counter_accordingly[Sauce Labs Backpack-Sauce Labs Bolt T-Shirt-2]" time="2.666" /><testcase classname="steps.test_cart" name="test_cart_displays_added_products" time="1.393"><failure message="playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(&quot;button&quot;, name=&quot;Cart&quot;) resolved to 6 elements:&#10;    1) &lt;a role=&quot;button&quot; class=&quot;shopping_cart_link&quot; aria-label=&quot;Cart, 1 items&quot; data-test=&quot;shopping-cart-link&quot;&gt;…&lt;/a&gt; aka locator(&quot;[data-test=\&quot;shopping-cart-link\&quot;]&quot;)&#10;[+8 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_cart.py:26: in click_button
+    page.get_by_role("button", name=button).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role("button", name="Cart") resolved to 6 elements:
+E       1) &lt;a role="button" class="shopping_cart_link" aria-label="Cart, 1 items" data-test="shopping-cart-link"&gt;…&lt;/a&gt; aka locator("[data-test=\"shopping-cart-link\"]")
+E       2) &lt;button id="add-to-cart-sauce-labs-bike-light" name="add-to-cart-sauce-labs-bike-light" data-test="add-to-cart-sauce-labs-bike-light" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-bike-light\"]")
+E       3) &lt;button id="add-to-cart-sauce-labs-bolt-t-shirt" name="add-to-cart-sauce-labs-bolt-t-shirt" data-test="add-to-cart-sauce-labs-bolt-t-shirt" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-bolt-t-shirt\"]")
+E       4) &lt;button id="add-to-cart-sauce-labs-fleece-jacket" name="add-to-cart-sauce-labs-fleece-jacket" class="btn btn_primary btn_small btn_inventory " data-test="add-to-cart-sauce-labs-fleece-jacket"&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-fleece-jacket\"]")
+E       5) &lt;button id="add-to-cart-sauce-labs-onesie" name="add-to-cart-sauce-labs-onesie" data-test="add-to-cart-sauce-labs-onesie" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-onesie\"]")
+E       6) &lt;button class="btn btn_primary btn_small btn_inventory " id="add-to-cart-test.allthethings()-t-shirt-(red)" name="add-to-cart-test.allthethings()-t-shirt-(red)" data-test="add-to-cart-test.allthethings()-t-shirt-(red)"&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-test.allthethings()-t-shirt-(red)\"]")
+E   
+E   Call log:
+E     - waiting for get_by_role("button", name="Cart")</failure></testcase><testcase classname="steps.test_cart" name="test_removing_a_product_from_product_list_decreases_cart_counter_by_1" time="1.961" /><testcase classname="steps.test_cart" name="test_removing_a_product_from_cart_page_removes_it_from_cart" time="1.290"><failure message="playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(&quot;button&quot;, name=&quot;Cart&quot;) resolved to 6 elements:&#10;    1) &lt;a role=&quot;button&quot; class=&quot;shopping_cart_link&quot; aria-label=&quot;Cart, 1 items&quot; data-test=&quot;shopping-cart-link&quot;&gt;…&lt;/a&gt; aka locator(&quot;[data-test=\&quot;shopping-cart-link\&quot;]&quot;)&#10;[+8 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_cart.py:26: in click_button
+    page.get_by_role("button", name=button).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role("button", name="Cart") resolved to 6 elements:
+E       1) &lt;a role="button" class="shopping_cart_link" aria-label="Cart, 1 items" data-test="shopping-cart-link"&gt;…&lt;/a&gt; aka locator("[data-test=\"shopping-cart-link\"]")
+E       2) &lt;button id="add-to-cart-sauce-labs-bike-light" name="add-to-cart-sauce-labs-bike-light" data-test="add-to-cart-sauce-labs-bike-light" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-bike-light\"]")
+E       3) &lt;button id="add-to-cart-sauce-labs-bolt-t-shirt" name="add-to-cart-sauce-labs-bolt-t-shirt" data-test="add-to-cart-sauce-labs-bolt-t-shirt" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-bolt-t-shirt\"]")
+E       4) &lt;button id="add-to-cart-sauce-labs-fleece-jacket" name="add-to-cart-sauce-labs-fleece-jacket" class="btn btn_primary btn_small btn_inventory " data-test="add-to-cart-sauce-labs-fleece-jacket"&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-fleece-jacket\"]")
+E       5) &lt;button id="add-to-cart-sauce-labs-onesie" name="add-to-cart-sauce-labs-onesie" data-test="add-to-cart-sauce-labs-onesie" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-onesie\"]")
+E       6) &lt;button class="btn btn_primary btn_small btn_inventory " id="add-to-cart-test.allthethings()-t-shirt-(red)" name="add-to-cart-test.allthethings()-t-shirt-(red)" data-test="add-to-cart-test.allthethings()-t-shirt-(red)"&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-test.allthethings()-t-shirt-(red)\"]")
+E   
+E   Call log:
+E     - waiting for get_by_role("button", name="Cart")</failure></testcase><testcase classname="steps.test_cart" name="test_from_cart_page_user_can_return_to_product_list" time="2.369"><failure message="playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role(&quot;button&quot;, name=&quot;Cart&quot;) resolved to 6 elements:&#10;    1) &lt;a role=&quot;button&quot; class=&quot;shopping_cart_link&quot; aria-label=&quot;Cart, 1 items&quot; data-test=&quot;shopping-cart-link&quot;&gt;…&lt;/a&gt; aka locator(&quot;[data-test=\&quot;shopping-cart-link\&quot;]&quot;)&#10;[+8 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_cart.py:26: in click_button
+    page.get_by_role("button", name=button).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role("button", name="Cart") resolved to 6 elements:
+E       1) &lt;a role="button" class="shopping_cart_link" aria-label="Cart, 1 items" data-test="shopping-cart-link"&gt;…&lt;/a&gt; aka locator("[data-test=\"shopping-cart-link\"]")
+E       2) &lt;button id="add-to-cart-sauce-labs-bike-light" name="add-to-cart-sauce-labs-bike-light" data-test="add-to-cart-sauce-labs-bike-light" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-bike-light\"]")
+E       3) &lt;button id="add-to-cart-sauce-labs-bolt-t-shirt" name="add-to-cart-sauce-labs-bolt-t-shirt" data-test="add-to-cart-sauce-labs-bolt-t-shirt" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-bolt-t-shirt\"]")
+E       4) &lt;button id="add-to-cart-sauce-labs-fleece-jacket" name="add-to-cart-sauce-labs-fleece-jacket" class="btn btn_primary btn_small btn_inventory " data-test="add-to-cart-sauce-labs-fleece-jacket"&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-fleece-jacket\"]")
+E       5) &lt;button id="add-to-cart-sauce-labs-onesie" name="add-to-cart-sauce-labs-onesie" data-test="add-to-cart-sauce-labs-onesie" class="btn btn_primary btn_small btn_inventory "&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-sauce-labs-onesie\"]")
+E       6) &lt;button class="btn btn_primary btn_small btn_inventory " id="add-to-cart-test.allthethings()-t-shirt-(red)" name="add-to-cart-test.allthethings()-t-shirt-(red)" data-test="add-to-cart-test.allthethings()-t-shirt-(red)"&gt;Add to cart&lt;/button&gt; aka locator("[data-test=\"add-to-cart-test.allthethings()-t-shirt-(red)\"]")
+E   
+E   Call log:
+E     - waiting for get_by_role("button", name="Cart")</failure></testcase></testsuite></testsuites>

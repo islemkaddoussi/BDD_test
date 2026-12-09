@@ -1,0 +1,97 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\inventory_sort.md",
+  "feature": "D:\\documents\\BDD_test\\features\\inventory_sort.feature",
+  "scenarios": 5,
+  "clarte": {
+    "score_regles_pct": 100.0,
+    "scenarios": [
+      {
+        "scenario": "Logged user sees product list with name and price",
+        "echecs": []
+      },
+      {
+        "scenario": "Sort products by name A to Z",
+        "echecs": []
+      },
+      {
+        "scenario": "Sort products by name Z to A",
+        "echecs": []
+      },
+      {
+        "scenario": "Sort products by price low to high",
+        "echecs": []
+      },
+      {
+        "scenario": "Sort products by price high to low",
+        "echecs": []
+      }
+    ],
+    "llm_juge": {
+      "fournisseur": "groq",
+      "moyenne_sur_5": 4.73,
+      "scenarios": [
+        {
+          "name": "Logged user sees product list with name and price",
+          "clarte": 4,
+          "non_ambiguite": 4,
+          "atomicite": 3,
+          "commentaire": "Le scénario combine la connexion et la vérification de l'affichage, ce qui le rend moins atomique."
+        },
+        {
+          "name": "Sort products by name A to Z",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Scénario bien ciblé sur le tri alphabétique."
+        },
+        {
+          "name": "Sort products by name Z to A",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Teste le tri inverse, reste atomique."
+        },
+        {
+          "name": "Sort products by price low to high",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Vérifie le tri par prix croissant, scénario unique."
+        },
+        {
+          "name": "Sort products by price high to low",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Vérifie le tri par prix décroissant, reste atomique."
+        }
+      ]
+    }
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 5,
+    "scenarios_reussis": 5,
+    "taux_reussite_pct": 100.0,
+    "causes_echecs": {},
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 2
+  },
+  "couverture": {
+    "criteres_total": 5,
+    "criteres_couverts": 5,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 100.0,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1,
+      "AC4": 1,
+      "AC5": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

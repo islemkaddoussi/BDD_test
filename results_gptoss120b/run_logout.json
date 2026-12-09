@@ -1,0 +1,24 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\logout.feature",
+  "app": "saucedemo",
+  "total": 3,
+  "passed": 3,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "test_open_navigation_menu",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_logout_returns_to_login_page",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_access_to_products_after_logout_redirects_to_login_page",
+      "status": "réussi",
+      "cause": ""
+    }
+  ]
+}

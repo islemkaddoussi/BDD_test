@@ -1,0 +1,13 @@
+{
+  "name": "saucedemo_demo",
+  "app": "saucedemo",
+  "url": "https://www.saucedemo.com",
+  "stories": [
+    "panier",
+    "deconnexion"
+  ],
+  "note": "",
+  "created": "2026-12-08 17:04",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b"
+}

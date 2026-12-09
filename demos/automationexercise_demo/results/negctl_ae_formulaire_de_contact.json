@@ -1,0 +1,32 @@
+{
+  "story": "ae_formulaire_de_contact",
+  "scenarios": [
+    {
+      "scenario": "Successful submission of the contact form",
+      "step": "I see the message \"Success! Your details have been submitted successfully.\"",
+      "mutated": true,
+      "statut": "détecté",
+      "cause": ""
+    },
+    {
+      "scenario": "Home link returns to the home page after submission",
+      "step": null,
+      "mutated": false,
+      "statut": "non mutable",
+      "cause": ""
+    },
+    {
+      "scenario": "Submission fails when a required field is empty",
+      "step": "I remain on the \"Automation Exercise - Contact Us\" page",
+      "mutated": true,
+      "statut": "survivant",
+      "cause": ""
+    }
+  ],
+  "mutables": 2,
+  "detectes": 1,
+  "survivants": 1,
+  "indetermines": 0,
+  "non_applicables": 0,
+  "score_pct": 50.0
+}

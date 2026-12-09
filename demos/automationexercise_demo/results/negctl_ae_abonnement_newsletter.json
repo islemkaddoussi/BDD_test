@@ -1,0 +1,18 @@
+{
+  "story": "ae_abonnement_newsletter",
+  "scenarios": [
+    {
+      "scenario": "Successful subscription with a valid email",
+      "step": "I see the message \"You have been successfully subscribed!\"",
+      "mutated": true,
+      "statut": "détecté",
+      "cause": ""
+    }
+  ],
+  "mutables": 1,
+  "detectes": 1,
+  "survivants": 0,
+  "indetermines": 0,
+  "non_applicables": 0,
+  "score_pct": 100.0
+}

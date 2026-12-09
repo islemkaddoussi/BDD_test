@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\ae_connexion.feature",
+  "app": "automationexercise",
+  "total": 5,
+  "passed": 5,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "test_successful_login_with_valid_credentials",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_logout_link_is_visible_after_successful_login",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_error_message_for_incorrect_password",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_error_message_for_nonexistent_email",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_cannot_login_with_both_fields_empty",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    }
+  ]
+}

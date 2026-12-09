@@ -1,0 +1,119 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\checkout.md",
+  "feature": "D:\\documents\\BDD_test\\features\\checkout.feature",
+  "scenarios": 6,
+  "clarte": {
+    "score_regles_pct": 91.7,
+    "scenarios": [
+      {
+        "scenario": "Successful checkout with valid delivery information",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Missing first name shows error",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Missing last name shows error",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Missing zip/postal code shows error",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Finalize order from overview page",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Cancel checkout and return to cart",
+        "echecs": []
+      }
+    ],
+    "llm_juge": {
+      "fournisseur": "groq",
+      "moyenne_sur_5": 4.83,
+      "scenarios": [
+        {
+          "name": "Successful checkout with valid delivery information",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 4,
+          "commentaire": "Très lisible et sans ambiguïté, mais combine plusieurs actions préalables."
+        },
+        {
+          "name": "Missing first name shows error",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair, univoque et ne teste qu’une validation du prénom."
+        },
+        {
+          "name": "Missing last name shows error",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair, sans ambiguïté et ne teste qu’une validation du nom de famille."
+        },
+        {
+          "name": "Missing zip/postal code shows error",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair, précis et ne teste qu’une validation du code postal."
+        },
+        {
+          "name": "Finalize order from overview page",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 4,
+          "commentaire": "Lisible et sans ambiguïté, mais inclut de nombreux prérequis avant la finalisation."
+        },
+        {
+          "name": "Cancel checkout and return to cart",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 4,
+          "commentaire": "Clair et univoque, cependant plusieurs étapes de mise en place sont présentes."
+        }
+      ]
+    }
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 6,
+    "scenarios_reussis": 6,
+    "taux_reussite_pct": 100.0,
+    "causes_echecs": {},
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 6,
+    "criteres_couverts": 6,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 100.0,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1,
+      "AC4": 1,
+      "AC5": 1,
+      "AC6": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

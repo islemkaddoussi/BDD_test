@@ -1,0 +1,4 @@
+﻿story,statut,scenarios,clarte_regles_pct,clarte_juge_sur_5,steps_definis_pct,taux_reussite_pct,couverture_pct,couverture_verifiee_pct,essais_scenarios,essais_steps,causes_echecs,erreur
+checkout,échec : génération des steps,,,,,,,,,,,"Steps toujours invalides après 3 essais : Erreur de syntaxe Python : unterminated string literal (detected at line 6) (<unknown>, line 6)"
+inventory_sort,ok,5,78.0,,100.0,0.0,100.0,0.0,1,1,5 x élément introuvable ou ambigu / attente dépassée,
+logout,échec : génération des scénarios,,,,,,,,,,,Gherkin toujours invalide après 3 essais : Aucune ligne 'Feature:' trouvée.

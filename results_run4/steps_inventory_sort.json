@@ -1,0 +1,11 @@
+{
+  "attempts": 3,
+  "provider": "groq",
+  "errors": [
+    "Ces sélecteurs CSS ne sont pas dans l'inventaire (ils sont probablement inventés) :\n- [data-test$=\"-title-link\"]\n- [data-test$=\"-price\"]\nUtilise uniquement les locators de l'inventaire ou locate(nom).",
+    "Ces sélecteurs CSS ne sont pas dans l'inventaire (ils sont probablement inventés) :\n- text=/\\$\\d+\\.\\d{2}/\n- text=/\\$/\nUtilise uniquement les locators de l'inventaire ou locate(nom)."
+  ],
+  "steps_total": 19,
+  "decorateurs_corriges": 0,
+  "selecteurs_hors_inventaire": []
+}

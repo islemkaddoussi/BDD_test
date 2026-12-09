@@ -1,0 +1,7 @@
+{
+  "attempts": 1,
+  "provider": "groq",
+  "errors": [],
+  "steps_total": 16,
+  "selecteurs_hors_inventaire": []
+}

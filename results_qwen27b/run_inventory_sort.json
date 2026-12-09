@@ -1,0 +1,34 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\inventory_sort.feature",
+  "app": "saucedemo",
+  "total": 5,
+  "passed": 1,
+  "pass_rate": 0.2,
+  "scenarios": [
+    {
+      "scenario": "test_affichage_de_la_liste_des_produits_pour_un_utilisateur_connecté",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_tri_des_produits_par_nom_de_a_à_z",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 5000ms exceeded."
+    },
+    {
+      "scenario": "test_tri_des_produits_par_nom_de_z_à_a",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 5000ms exceeded."
+    },
+    {
+      "scenario": "test_tri_des_produits_par_prix_croissant",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 5000ms exceeded."
+    },
+    {
+      "scenario": "test_tri_des_produits_par_prix_décroissant",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 5000ms exceeded."
+    }
+  ]
+}

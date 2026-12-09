@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="6" time="50.877" timestamp="2026-12-09T10:37:42.481271+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_ae_panier" name="test_adding_a_product_shows_confirmation_modal" time="4.631" /><testcase classname="steps.test_ae_panier" name="test_viewing_cart_from_confirmation_modal_displays_the_added_product" time="4.122" /><testcase classname="steps.test_ae_panier" name="test_continuing_shopping_from_confirmation_modal_returns_to_product_page" time="3.979" /><testcase classname="steps.test_ae_panier" name="test_adding_two_different_products_results_in_two_items_in_the_cart" time="15.417"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;link&quot;, name=&quot;View Product&quot;).nth(1)">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_ae_panier.py:41: in click_second_link
+    page.get_by_role("link", name=link).nth(1).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for get_by_role("link", name="View Product").nth(1)</failure></testcase><testcase classname="steps.test_ae_panier" name="test_removing_a_product_from_the_cart_makes_it_disappear" time="14.956"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;button&quot;, name=&quot;View Cart&quot;)">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_ae_panier.py:95: in ensure_product_in_cart
+    page.get_by_role("button", name="View Cart").click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for get_by_role("button", name="View Cart")</failure></testcase><testcase classname="steps.test_ae_panier" name="test_empty_cart_displays_appropriate_message" time="7.103" /></testsuite></testsuites>

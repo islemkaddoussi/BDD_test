@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="9.530" timestamp="2026-12-06T20:24:59.568612+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_inventory_sort" name="test_view_product_list_with_name_and_price" time="2.409"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: strict mode violation: locator(&quot;.inventory_item&quot;) resolved to 6 elements:&#10;    1) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).first&#10;    2) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).nth(1)&#10;[+8 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:25: in see_product_list
+    expect(page.locator(".inventory_item")).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: strict mode violation: locator(".inventory_item") resolved to 6 elements:
+E       1) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").first
+E       2) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(1)
+E       3) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(2)
+E       4) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(3)
+E       5) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(4)
+E       6) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(5)
+E    
+E   Call log:
+E     - Expect "to_be_visible" locator(".inventory_item") with timeout 5000ms
+E     - waiting for locator(".inventory_item")</failure></testcase><testcase classname="steps.test_inventory_sort" name="test_sort_products_by_name_a_to_z" time="1.405"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: strict mode violation: locator(&quot;.inventory_item&quot;) resolved to 6 elements:&#10;    1) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).first&#10;    2) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).nth(1)&#10;[+8 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:44: in login
+    expect(page.locator(".inventory_item")).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: strict mode violation: locator(".inventory_item") resolved to 6 elements:
+E       1) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").first
+E       2) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(1)
+E       3) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(2)
+E       4) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(3)
+E       5) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(4)
+E       6) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(5)
+E    
+E   Call log:
+E     - Expect "to_be_visible" locator(".inventory_item") with timeout 5000ms
+E     - waiting for locator(".inventory_item")</failure></testcase><testcase classname="steps.test_inventory_sort" name="test_sort_products_by_name_z_to_a" time="1.193"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: strict mode violation: locator(&quot;.inventory_item&quot;) resolved to 6 elements:&#10;    1) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).first&#10;    2) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).nth(1)&#10;[+8 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:44: in login
+    expect(page.locator(".inventory_item")).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: strict mode violation: locator(".inventory_item") resolved to 6 elements:
+E       1) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").first
+E       2) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(1)
+E       3) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(2)
+E       4) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(3)
+E       5) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(4)
+E       6) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(5)
+E    
+E   Call log:
+E     - Expect "to_be_visible" locator(".inventory_item") with timeout 5000ms
+E     - waiting for locator(".inventory_item")</failure></testcase><testcase classname="steps.test_inventory_sort" name="test_sort_products_by_price_low_to_high" time="1.363"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: strict mode violation: locator(&quot;.inventory_item&quot;) resolved to 6 elements:&#10;    1) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).first&#10;    2) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).nth(1)&#10;[+8 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:44: in login
+    expect(page.locator(".inventory_item")).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: strict mode violation: locator(".inventory_item") resolved to 6 elements:
+E       1) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").first
+E       2) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(1)
+E       3) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(2)
+E       4) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(3)
+E       5) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(4)
+E       6) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(5)
+E    
+E   Call log:
+E     - Expect "to_be_visible" locator(".inventory_item") with timeout 5000ms
+E     - waiting for locator(".inventory_item")</failure></testcase><testcase classname="steps.test_inventory_sort" name="test_sort_products_by_price_high_to_low" time="2.183"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: strict mode violation: locator(&quot;.inventory_item&quot;) resolved to 6 elements:&#10;    1) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).first&#10;    2) &lt;div class=&quot;inventory_item&quot; data-test=&quot;inventory-item&quot;&gt;…&lt;/div&gt; aka locator(&quot;[data-test=\&quot;inventory-item\&quot;]&quot;).nth(1)&#10;[+8 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_inventory_sort.py:44: in login
+    expect(page.locator(".inventory_item")).to_be_visible()
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: strict mode violation: locator(".inventory_item") resolved to 6 elements:
+E       1) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").first
+E       2) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(1)
+E       3) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(2)
+E       4) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(3)
+E       5) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(4)
+E       6) &lt;div class="inventory_item" data-test="inventory-item"&gt;…&lt;/div&gt; aka locator("[data-test=\"inventory-item\"]").nth(5)
+E    
+E   Call log:
+E     - Expect "to_be_visible" locator(".inventory_item") with timeout 5000ms
+E     - waiting for locator(".inventory_item")</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,45 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\ae_panier.feature",
+  "app": "automationexercise",
+  "total": 6,
+  "passed": 4,
+  "pass_rate": 0.67,
+  "scenarios": [
+    {
+      "scenario": "test_adding_a_product_shows_confirmation_modal",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_viewing_cart_from_confirmation_modal_displays_the_added_product",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_continuing_shopping_from_confirmation_modal_returns_to_product_page",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_adding_two_different_products_results_in_two_items_in_the_cart",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.",
+      "detail": "steps\\test_ae_panier.py:41: in click_second_link\n    page.get_by_role(\"link\", name=link).nth(1).click()\nE   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.\nE   Call log:\nE     - waiting for get_by_role(\"link\", name=\"View Product\").nth(1)"
+    },
+    {
+      "scenario": "test_removing_a_product_from_the_cart_makes_it_disappear",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.",
+      "detail": "steps\\test_ae_panier.py:95: in ensure_product_in_cart\n    page.get_by_role(\"button\", name=\"View Cart\").click()\nE   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.\nE   Call log:\nE     - waiting for get_by_role(\"button\", name=\"View Cart\")"
+    },
+    {
+      "scenario": "test_empty_cart_displays_appropriate_message",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    }
+  ]
+}

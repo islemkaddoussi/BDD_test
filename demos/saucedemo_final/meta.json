@@ -1,0 +1,16 @@
+{
+  "name": "saucedemo_final",
+  "app": "saucedemo",
+  "url": "https://www.saucedemo.com",
+  "stories": [
+    "cart",
+    "checkout",
+    "inventory_sort",
+    "login",
+    "logout"
+  ],
+  "note": "gpt-oss-120b, réparation 2 tours",
+  "created": "2026-12-08 17:05",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b"
+}

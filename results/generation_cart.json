@@ -1,0 +1,7 @@
+{
+  "attempts": 2,
+  "provider": "groq",
+  "errors": [
+    "Parser errors:\n(1:1): expected: #EOF, #Language, #TagLine, #FeatureLine, #Comment, #Empty, got '```gherkin'"
+  ]
+}

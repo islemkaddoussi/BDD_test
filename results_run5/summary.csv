@@ -1,0 +1,3 @@
+﻿story,statut,scenarios,clarte_regles_pct,clarte_juge_sur_5,steps_definis_pct,taux_reussite_pct,couverture_pct,couverture_verifiee_pct,avant_reparation_pct,tours_reparation,essais_scenarios,essais_steps,causes_echecs,erreur
+inventory_sort,ok,5,100.0,,100.0,100.0,100.0,100.0,60.0,1,1,2,,
+logout,ok,3,96.7,,100.0,100.0,100.0,100.0,,,1,1,,

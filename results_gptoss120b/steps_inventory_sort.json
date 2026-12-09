@@ -1,0 +1,8 @@
+{
+  "attempts": 2,
+  "provider": "groq",
+  "errors": [
+    "Ces steps du .feature n'ont aucun step definition correspondant :\n- @given  \"I am on the product list page\""
+  ],
+  "steps_total": 17
+}

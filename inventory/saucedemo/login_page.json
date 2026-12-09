@@ -1,0 +1,96 @@
+{
+  "url": "https://www.saucedemo.com/",
+  "title": "Swag Labs",
+  "elements": [
+    {
+      "tag": "input",
+      "role": "textbox",
+      "label": "Username",
+      "type": "text",
+      "name": "user-name",
+      "id": "user-name",
+      "placeholder": "Username",
+      "test_id": "username",
+      "href": null,
+      "options": null,
+      "context": null,
+      "locator": "[data-test=\"username\"]"
+    },
+    {
+      "tag": "input",
+      "role": "textbox",
+      "label": "Password",
+      "type": "password",
+      "name": "password",
+      "id": "password",
+      "placeholder": "Password",
+      "test_id": "password",
+      "href": null,
+      "options": null,
+      "context": null,
+      "locator": "[data-test=\"password\"]"
+    },
+    {
+      "tag": "input",
+      "role": "button",
+      "label": "Login",
+      "type": "submit",
+      "name": "login-button",
+      "id": "login-button",
+      "placeholder": null,
+      "test_id": "login-button",
+      "href": null,
+      "options": null,
+      "context": null,
+      "locator": "[data-test=\"login-button\"]"
+    }
+  ],
+  "messages": [],
+  "probes": [
+    {
+      "case": "Les deux champs vides",
+      "username": null,
+      "messages": [
+        "Epic sadface: Username is required"
+      ],
+      "stayed_on_login_page": true,
+      "url_after": "https://www.saucedemo.com/"
+    },
+    {
+      "case": "Identifiant renseigné, mot de passe vide",
+      "username": "standard_user",
+      "messages": [
+        "Epic sadface: Password is required"
+      ],
+      "stayed_on_login_page": true,
+      "url_after": "https://www.saucedemo.com/"
+    },
+    {
+      "case": "Identifiant vide, mot de passe renseigné",
+      "username": null,
+      "messages": [
+        "Epic sadface: Username is required"
+      ],
+      "stayed_on_login_page": true,
+      "url_after": "https://www.saucedemo.com/"
+    },
+    {
+      "case": "Identifiant valide, mot de passe incorrect",
+      "username": "standard_user",
+      "messages": [
+        "Epic sadface: Username and password do not match any user in this service"
+      ],
+      "stayed_on_login_page": true,
+      "url_after": "https://www.saucedemo.com/"
+    },
+    {
+      "case": "Compte bloqué",
+      "username": "locked_out_user",
+      "messages": [
+        "Epic sadface: Sorry, this user has been locked out."
+      ],
+      "stayed_on_login_page": true,
+      "url_after": "https://www.saucedemo.com/"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\inventory_sort.md",
+  "feature": "D:\\documents\\BDD_test\\features\\inventory_sort.feature",
+  "scenarios": 5,
+  "clarte": {
+    "score_regles_pct": 100.0,
+    "scenarios": [
+      {
+        "scenario": "View product list with name and price",
+        "echecs": []
+      },
+      {
+        "scenario": "Sort products by name A to Z",
+        "echecs": []
+      },
+      {
+        "scenario": "Sort products by name Z to A",
+        "echecs": []
+      },
+      {
+        "scenario": "Sort products by price low to high",
+        "echecs": []
+      },
+      {
+        "scenario": "Sort products by price high to low",
+        "echecs": []
+      }
+    ]
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 5,
+    "scenarios_reussis": 0,
+    "taux_reussite_pct": 0.0,
+    "causes_echecs": {
+      "assertion fausse": 5
+    },
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 2
+  },
+  "couverture": {
+    "criteres_total": 5,
+    "criteres_couverts": 5,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 0.0,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1,
+      "AC4": 1,
+      "AC5": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

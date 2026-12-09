@@ -1,0 +1,119 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\checkout.md",
+  "feature": "D:\\documents\\BDD_test\\features\\checkout.feature",
+  "scenarios": 6,
+  "clarte": {
+    "score_regles_pct": 91.7,
+    "scenarios": [
+      {
+        "scenario": "Successful checkout with valid delivery information",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Missing first name shows error",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Missing last name shows error",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Missing zip/postal code shows error",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Finalize order from overview page",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Cancel checkout and return to cart",
+        "echecs": []
+      }
+    ],
+    "llm_juge": {
+      "fournisseur": "groq",
+      "moyenne_sur_5": 4.94,
+      "scenarios": [
+        {
+          "name": "Successful checkout with valid delivery information",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Très clair, aucune ambiguïté, teste un seul flux de succès."
+        },
+        {
+          "name": "Missing first name shows error",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair et précis, ne teste que l’erreur du prénom manquant."
+        },
+        {
+          "name": "Missing last name shows error",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair, sans ambiguïté, se concentre sur l’erreur du nom de famille."
+        },
+        {
+          "name": "Missing zip/postal code shows error",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair, précis, ne teste qu’une seule condition d’erreur."
+        },
+        {
+          "name": "Finalize order from overview page",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 4,
+          "commentaire": "Clair mais combine la saisie des informations et la finalisation, donc légèrement moins atomique."
+        },
+        {
+          "name": "Cancel checkout and return to cart",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair, sans ambiguïté, teste uniquement l’annulation du processus."
+        }
+      ]
+    }
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 6,
+    "scenarios_reussis": 6,
+    "taux_reussite_pct": 100.0,
+    "causes_echecs": {},
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 6,
+    "criteres_couverts": 6,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 100.0,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1,
+      "AC4": 1,
+      "AC5": 1,
+      "AC6": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

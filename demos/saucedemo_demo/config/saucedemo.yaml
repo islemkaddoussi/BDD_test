@@ -1,0 +1,22 @@
+# Généré par l'interface (app.py).
+name: saucedemo
+base_url: https://www.saucedemo.com
+language: anglais
+login:
+  url: /
+  username_field: Username
+  password_field: Password
+  submit_button: Login
+  username: standard_user
+  password: secret_sauce
+test_data:
+  valid_user:
+    username: standard_user
+    password: secret_sauce
+  locked_user:
+    username: locked_out_user
+    password: secret_sauce
+  wrong_password: wrong_password_123
+pages_to_discover:
+- /inventory.html
+- /cart.html

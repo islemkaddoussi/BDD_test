@@ -1,0 +1,34 @@
+# Généré par l'interface (app.py).
+name: automationexercise
+base_url: https://automationexercise.com
+language: anglais
+login:
+  url: /login
+  username_field: Email Address
+  password_field: Password
+  submit_button: Login
+  username: islem.kaddoussi@enis.tn
+  password: 7KOUNAMATATA
+test_data:
+  valid_user:
+    username: islem.kaddoussi@enis.tn
+    password: 7KOUNAMATATA
+  wrong_password: wrong_password_123
+  unknown_user:
+    username: inconnu.987654@example.com
+    password: Passw0rd!
+  search_terms:
+    with_results: dress
+    without_results: zzzzzz
+  contact_form:
+    name: Test User
+    email: test.user@example.com
+    subject: Question about an order
+    message: Hello, this is an automated test message.
+  subscription_email: test.user@example.com
+pages_to_discover:
+- /
+- /products
+- /product_details/1
+- /view_cart
+- /contact_us

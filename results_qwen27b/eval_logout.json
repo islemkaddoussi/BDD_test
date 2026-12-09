@@ -1,0 +1,49 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\logout.md",
+  "feature": "D:\\documents\\BDD_test\\features\\logout.feature",
+  "scenarios": 3,
+  "clarte": {
+    "score_regles_pct": 100.0,
+    "scenarios": [
+      {
+        "scenario": "Ouvrir le menu de navigation",
+        "echecs": []
+      },
+      {
+        "scenario": "Se déconnecter via le menu",
+        "echecs": []
+      },
+      {
+        "scenario": "Accès direct aux produits après déconnexion",
+        "echecs": []
+      }
+    ]
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 3,
+    "scenarios_reussis": 1,
+    "taux_reussite_pct": 33.0,
+    "causes_echecs": {
+      "élément introuvable ou ambigu / attente dépassée": 1,
+      "assertion fausse": 1
+    },
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 3,
+    "criteres_couverts": 3,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 33.3,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

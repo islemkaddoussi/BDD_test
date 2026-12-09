@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\checkout.feature",
+  "app": "saucedemo",
+  "total": 6,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "scenarios": [
+    {
+      "scenario": "test_successful_checkout_with_valid_information",
+      "status": "échoué",
+      "cause": "playwright._impl._errors.TimeoutError: Page.goto: Timeout 5000ms exceeded."
+    },
+    {
+      "scenario": "test_missing_first_name_shows_error",
+      "status": "échoué",
+      "cause": "AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'"
+    },
+    {
+      "scenario": "test_missing_last_name_shows_error",
+      "status": "échoué",
+      "cause": "AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'"
+    },
+    {
+      "scenario": "test_missing_postal_code_shows_error",
+      "status": "échoué",
+      "cause": "AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'"
+    },
+    {
+      "scenario": "test_finalize_order_from_overview",
+      "status": "échoué",
+      "cause": "AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'"
+    },
+    {
+      "scenario": "test_cancel_checkout_and_return_to_cart",
+      "status": "échoué",
+      "cause": "AssertionError: Page URL expected to be 'https://www.saucedemo.com/inventory'"
+    }
+  ]
+}

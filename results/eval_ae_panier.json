@@ -1,0 +1,115 @@
+{
+  "story": "D:\\documents\\BDD_test\\stories\\ae_panier.md",
+  "feature": "D:\\documents\\BDD_test\\features\\ae_panier.feature",
+  "scenarios": 6,
+  "clarte": {
+    "score_regles_pct": 96.7,
+    "scenarios": [
+      {
+        "scenario": "Adding a product shows confirmation modal",
+        "echecs": []
+      },
+      {
+        "scenario": "Viewing cart from confirmation modal displays the added product",
+        "echecs": []
+      },
+      {
+        "scenario": "Continuing shopping from confirmation modal returns to product page",
+        "echecs": []
+      },
+      {
+        "scenario": "Adding two different products results in two items in the cart",
+        "echecs": [
+          "longueur_3_a_8_steps"
+        ]
+      },
+      {
+        "scenario": "Removing a product from the cart makes it disappear",
+        "echecs": []
+      },
+      {
+        "scenario": "Empty cart displays appropriate message",
+        "echecs": [
+          "a_when_et_then"
+        ]
+      }
+    ],
+    "llm_juge": {
+      "fournisseur": "groq",
+      "moyenne_sur_5": 4.83,
+      "scenarios": [
+        {
+          "name": "Adding a product shows confirmation modal",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Lisible, sans ambiguïté et teste un seul comportement."
+        },
+        {
+          "name": "Viewing cart from confirmation modal displays the added product",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Très clair, les attentes sont précises et un seul comportement est vérifié."
+        },
+        {
+          "name": "Continuing shopping from confirmation modal returns to product page",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Scénario limpide, aucune ambiguïté et focalisé sur une action unique."
+        },
+        {
+          "name": "Adding two different products results in two items in the cart",
+          "clarte": 4,
+          "non_ambiguite": 4,
+          "atomicite": 4,
+          "commentaire": "Lisible mais la notion de premier/second produit et deux ajouts rend le scénario moins atomique."
+        },
+        {
+          "name": "Removing a product from the cart makes it disappear",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Clair, sans ambiguïté et ne teste qu’une seule fonctionnalité."
+        },
+        {
+          "name": "Empty cart displays appropriate message",
+          "clarte": 5,
+          "non_ambiguite": 5,
+          "atomicite": 5,
+          "commentaire": "Très lisible, résultat attendu précis et scénario atomique."
+        }
+      ]
+    }
+  },
+  "executabilite": {
+    "steps_definis_pct": 100.0,
+    "steps_sans_definition": [],
+    "scenarios_total": 6,
+    "scenarios_reussis": 4,
+    "taux_reussite_pct": 67.0,
+    "causes_echecs": {
+      "élément introuvable ou ambigu / attente dépassée": 2
+    },
+    "essais_generation_scenarios": 1,
+    "essais_generation_steps": 1
+  },
+  "couverture": {
+    "criteres_total": 6,
+    "criteres_couverts": 6,
+    "couverture_pct": 100.0,
+    "criteres_non_couverts": [],
+    "couverture_verifiee_pct": 66.7,
+    "scenarios_par_critere": {
+      "AC1": 1,
+      "AC2": 1,
+      "AC3": 1,
+      "AC4": 1,
+      "AC5": 1,
+      "AC6": 1
+    },
+    "scenarios_sans_tag": [],
+    "tags_inconnus": []
+  }
+}

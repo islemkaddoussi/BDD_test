@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\login.feature",
+  "app": "saucedemo",
+  "total": 5,
+  "passed": 5,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "test_successful_login_with_valid_credentials",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_login_attempt_with_incorrect_password",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_login_attempt_with_empty_username",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_login_attempt_with_empty_password",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_login_attempt_with_locked_out_user",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    }
+  ]
+}

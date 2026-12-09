@@ -1,0 +1,6 @@
+﻿story,statut,scenarios,clarte_regles_pct,clarte_juge_sur_5,steps_definis_pct,taux_reussite_pct,couverture_pct,couverture_verifiee_pct,essais_scenarios,essais_steps,causes_echecs,erreur
+cart,ok,6,96.7,,100.0,100.0,100.0,100.0,2,1,,
+checkout,échec : génération des steps,,,,,,,,,,,"Steps toujours invalides après 3 essais : Ces steps du .feature n'ont aucun step definition correspondant : - @given ""I fill the textbox ""First Name"" with ""John"""" - @given ""I fill the textbox ""Last Na"
+inventory_sort,échec : génération des steps,,,,,,,,,,,"Steps toujours invalides après 3 essais : Erreur de syntaxe Python : unterminated string literal (detected at line 84) (<unknown>, line 84)"
+login,ok,5,100.0,,100.0,100.0,100.0,100.0,1,1,,
+logout,ok,3,96.7,,100.0,100.0,100.0,100.0,1,1,,

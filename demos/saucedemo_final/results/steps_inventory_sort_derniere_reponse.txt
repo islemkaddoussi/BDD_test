@@ -1,0 +1,51 @@
+```python
+from pytest_bdd import given, when, then, parsers
+from playwright.sync_api import expect
+import re
+
+
+@given("I am on the login page")
+def open_login_page(page, base_url, app_config):
+    page.goto(app_config["login"]["url"])
+
+
+@when(parsers.parse('I fill "{field}" with "{value}"'))
+def fill_field(locate, field, value):
+    locate(field).fill(value)
+
+
+@when(parsers.parse('I click the button "{button}"'))
+def click_button(locate, button):
+    locate(button).click()
+
+
+@then(parsers.parse('I am on the page "{page_name}"'))
+def check_page_url(page, page_name):
+    expect(page).to_have_url(re.compile(r"/" + re.escape(page_name) + r"$"))
+
+
+@then("I see a product name and a price for each product in the list")
+def check_products(page):
+    title_links = page.locator('[data-test$="-title-link"]')
+    price_elements = page.locator('.inventory_item_price')
+    count = title_links.count()
+    assert count == price_elements.count()
+    for i in range(count):
+        expect(title_links.nth(i)).to_be_visible()
+        expect(price_elements.nth(i)).to_be_visible()
+
+
+@given(parsers.parse('I am logged in as "{username}" with password "{password}"'))
+def login(page, locate, username, password):
+    page.goto(app_config["login"]["url"])
+    locate("Username").fill(username)
+    locate("Password").fill(password)
+    locate("Login").click()
+
+
+@when(parsers.parse('I select "{option}" from the combobox "{combobox}"'))
+def select_option(locate, option, combobox):
+    locate(combobox).select_option(label=option)
+
+
+@then(parsers.parse('I see the first product listed as "{product_name

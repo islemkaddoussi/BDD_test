@@ -1,0 +1,9 @@
+{
+  "attempts": 2,
+  "provider": "groq",
+  "errors": [
+    "Ces sélecteurs CSS ne sont pas dans l'inventaire (ils sont probablement inventés) :\n- [data-test^=\"add-to-cart-\"]\nUtilise uniquement les locators de l'inventaire ou locate(nom)."
+  ],
+  "steps_total": 18,
+  "selecteurs_hors_inventaire": []
+}

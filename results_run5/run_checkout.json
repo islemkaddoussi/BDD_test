@@ -1,0 +1,45 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\checkout.feature",
+  "app": "saucedemo",
+  "total": 6,
+  "passed": 6,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "test_successful_checkout_with_valid_delivery_information",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_missing_first_name_shows_error",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_missing_last_name_shows_error",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_missing_zippostal_code_shows_error",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_finalize_order_from_overview_page",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_cancel_checkout_and_return_to_cart",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    }
+  ]
+}

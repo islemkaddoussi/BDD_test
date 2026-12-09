@@ -1,0 +1,39 @@
+{
+  "feature": "D:\\documents\\BDD_test\\features\\cart.feature",
+  "app": "saucedemo",
+  "total": 6,
+  "passed": 6,
+  "pass_rate": 1.0,
+  "scenarios": [
+    {
+      "scenario": "test_adding_a_single_product_updates_the_cart_counter_to_1",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_adding_two_different_products_updates_the_cart_counter_to_2",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_cart_displays_the_products_that_were_added",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_removing_a_product_from_the_product_list_decreases_the_cart_counter",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_removing_a_product_from_the_cart_page_makes_it_disappear_from_the_cart",
+      "status": "réussi",
+      "cause": ""
+    },
+    {
+      "scenario": "test_user_can_return_to_product_list_from_the_cart_page",
+      "status": "réussi",
+      "cause": ""
+    }
+  ]
+}
