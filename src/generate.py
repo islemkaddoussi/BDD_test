@@ -45,6 +45,35 @@ def format_test_data(cfg: dict) -> str:
     return "\n".join(lines)
 
 
+MAX_SIMILAR = 8
+
+
+def compress_lines(entries: list[tuple[str, str, str]]) -> list[str]:
+    """Réduit la taille de l'inventaire envoyé au LLM. entries : (rôle, libellé, ligne).
+    - les lignes identiques sont fusionnées (« × 34 ») ;
+    - au-delà de MAX_SIMILAR éléments de même rôle et libellé (ex. 34 boutons « Add to cart » de contextes
+      différents), les suivants sont résumés en une ligne : les exemples listés montrent le motif à suivre."""
+    out, first, count, group, skipped = [], {}, {}, {}, {}
+    for role, label, line in entries:
+        if line in first:
+            count[line] += 1
+            continue
+        key = (role, label)
+        if group.get(key, 0) >= MAX_SIMILAR:
+            skipped[key] = skipped.get(key, 0) + 1
+            continue
+        group[key] = group.get(key, 0) + 1
+        first[line], count[line] = len(out), 1
+        out.append(line)
+    for line, i in first.items():
+        if count[line] > 1:
+            out[i] += f" (× {count[line]})"
+    for (role, label), n in skipped.items():
+        out.append(f"  - … et {n} autres {role} « {label} » semblables (même libellé, contextes différents ; "
+                   f"utiliser .first ou le motif des exemples ci-dessus)")
+    return out
+
+
 def load_inventory_summary(app: str | None) -> str:
     """Résume l'inventaire (libellés, rôles, messages observés) pour le prompt."""
     if not app:
@@ -56,9 +85,16 @@ def load_inventory_summary(app: str | None) -> str:
     for f in sorted(folder.glob("*.json")):
         data = json.loads(f.read_text(encoding="utf-8"))
         lines.append(f"Page « {data['title']} » ({data['url']}) :")
+        entries = []
         for el in data["elements"]:
             if el["label"]:
-                lines.append(f"  - {el['role']} « {el['label']} »")
+                extra = ""
+                if el.get("options"):
+                    extra += " options : " + " | ".join(f"« {o} »" for o in el["options"])
+                if el.get("revealed_by"):
+                    extra += f" (visible seulement après un clic sur « {el['revealed_by']} »)"
+                entries.append((el["role"], el["label"], f"  - {el['role']} « {el['label']} »{extra}"))
+        lines += compress_lines(entries)
         for m in data.get("messages", []):
             lines.append(f"  - message observé : « {m} »")
         for pr in data.get("probes", []):

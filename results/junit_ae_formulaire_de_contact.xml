@@ -1,81 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="17.663" timestamp="2026-12-09T10:36:23.643943+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_ae_formulaire_de_contact" name="test_successful_submission_of_the_contact_form" time="8.730"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(&quot;Success! Your details have been submitted successfully.&quot;).first with timeout 5000ms&#10;  - waiting for get_by_text(&quot;Success! Your details have been submitted successfully.&quot;).first&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;Website for automation practice&quot;:&#10;    - /url: /&#10;    - img &quot;Website for automation practice&quot;&#10;  - list:&#10;    - listitem:&#10;      - link &quot; Home&quot;:&#10;[+61 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="21.668" timestamp="2026-12-09T17:09:44.894808+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_ae_formulaire_de_contact" name="test_successful_submission_of_the_contact_form" time="11.720"><failure message="playwright._impl._errors.TimeoutError: Locator.fill: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;[name=\&quot;name\&quot;]&quot;).first">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
     fixture_result = fixturefunc(**kwargs)
                      ^^^^^^^^^^^^^^^^^^^^^
-steps\test_ae_formulaire_de_contact.py:37: in see_message
-    expect(page.get_by_text(msg).first).to_be_visible()
-E   AssertionError: Locator expected to be visible
-E   Actual value: None
-E   Error: element(s) not found 
+steps\test_ae_formulaire_de_contact.py:17: in fill_field
+    locate(field).fill(value)
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11664: in fill
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:352: in fill
+    return await self._frame.fill(
+.venv\Lib\site-packages\playwright\_impl\frame.py:736: in fill
+    return await self._channel.fill(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.fill: Timeout 10000ms exceeded.
 E   Call log:
-E     - Expect "to_be_visible" get_by_text("Success! Your details have been submitted successfully.").first with timeout 5000ms
-E     - waiting for get_by_text("Success! Your details have been submitted successfully.").first
-E   
-E   Aria snapshot:
-E   - banner:
-E     - link "Website for automation practice":
-E       - /url: /
-E       - img "Website for automation practice"
-E     - list:
-E       - listitem:
-E         - link " Home":
-E           - /url: /
-E       - listitem:
-E         - link " Products":
-E           - /url: /products
-E       - listitem:
-E         - link " Cart":
-E           - /url: /view_cart
-E       - listitem:
-E         - link " Signup / Login":
-E           - /url: /login
-E       - listitem:
-E         - link " Test Cases":
-E           - /url: /test_cases
-E       - listitem:
-E         - link " API Testing":
-E           - /url: /api_list
-E       - listitem:
-E         - link " Video Tutorials":
-E           - /url: https://www.youtube.com/c/AutomationExercise
-E       - listitem:
-E         - link " Contact us":
-E           - /url: /contact_us
-E   - heading "Contact Us" [level=2]:
-E     - text: Contact
-E     - strong: Us
-E   - text: "Note: Below contact form is for testing purpose."
-E   - heading "Get In Touch" [level=2]
-E   - textbox "Name": Test User
-E   - textbox "Email": test.user@example.com
-E   - textbox "Subject": Question about an order
-E   - textbox "Your Message Here": Hello, this is an automated test message.
-E   - button "Choose File"
-E   - button "Submit"
-E   - heading "Feedback For Us" [level=2]
-E   - paragraph:
-E     - text: We really appreciate your response to our website.
-E     - link "Website Development":
-E       - img
-E       - text: Website Development
-E   - paragraph:
-E     - text: Kindly share your feedback with us at
-E     - link "feedback@automationexercise.com":
-E       - /url: mailto:feedback@automationexercise.com
-E     - text: .
-E   - paragraph: If you have any suggestion areas or improvements, do let us know. We will definitely work on it.
-E   - paragraph: Thank you
-E   - insertion:
-E     - heading "These are topics related to the article that might interest you" [level=2]: Discover more
-E     - link "Software Testing Services"
-E     - link "API Testing Tools"
-E     - link "Test Case Management"
-E   - contentinfo:
-E     - heading "Subscription" [level=2]
-E     - textbox "Your email address"
-E     - button ""
-E     - paragraph: Get the most recent updates from our site and be updated your self...
-E     - paragraph:
-E       - text: Copyright © 2021 All rights reserved
-E       - link "Copyright Registration Services":
-E         - img
-E         - text: Copyright Registration Services</failure></testcase><testcase classname="steps.test_ae_formulaire_de_contact" name="test_home_link_returns_to_the_home_page_after_submission" time="4.591" /><testcase classname="steps.test_ae_formulaire_de_contact" name="test_submission_fails_when_a_required_field_is_empty" time="4.123" /></testsuite></testsuites>
+E     - waiting for locator("[name=\"name\"]").first</failure></testcase><testcase classname="steps.test_ae_formulaire_de_contact" name="test_home_link_returns_to_the_home_page_after_submission" time="5.359" /><testcase classname="steps.test_ae_formulaire_de_contact" name="test_submission_fails_when_a_required_field_is_empty" time="4.154" /></testsuite></testsuites>

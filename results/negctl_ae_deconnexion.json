@@ -2,31 +2,35 @@
   "story": "ae_deconnexion",
   "scenarios": [
     {
-      "scenario": "User is redirected to login page after clicking Logout",
+      "scenario": "User clicks Logout and returns to the login page",
       "step": "I see the page title \"Login to your account\"",
       "mutated": true,
-      "statut": "non applicable",
+      "ignored": false,
+      "statut": "détecté",
       "cause": ""
     },
     {
-      "scenario": "Signup / Login link is displayed after logout",
-      "step": "I see the link \"Signup / Login\"",
+      "scenario": "After logout, the Signup / Login link is displayed",
+      "step": "I see the link \"Signup / Login\" in the navigation bar",
       "mutated": true,
-      "statut": "non applicable",
+      "ignored": false,
+      "statut": "détecté",
       "cause": ""
     },
     {
-      "scenario": "Logged in as text is not displayed after logout",
+      "scenario": "After logout, the \"Logged in as\" text is no longer displayed",
       "step": null,
       "mutated": false,
+      "ignored": false,
       "statut": "non mutable",
       "cause": ""
     }
   ],
-  "mutables": 0,
-  "detectes": 0,
+  "mutables": 2,
+  "detectes": 2,
   "survivants": 0,
   "indetermines": 0,
-  "non_applicables": 2,
-  "score_pct": null
+  "non_applicables": 0,
+  "ignores": 0,
+  "score_pct": 100.0
 }

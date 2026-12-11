@@ -1,8 +1,3 @@
 ﻿story,statut,scenarios,clarte_regles_pct,clarte_juge_sur_5,steps_definis_pct,taux_reussite_pct,couverture_pct,couverture_verifiee_pct,avant_reparation_pct,tours_reparation,essais_scenarios,essais_steps,causes_echecs,erreur
-ae_abonnement_newsletter,ok,1,100.0,5.0,100.0,100.0,100.0,100.0,,,1,1,,
-ae_connexion,échec : exécution,,,,,,,,,,,,,'NoneType' object is not subscriptable
-ae_deconnexion,échec : génération des steps,,,,,,,,,,,,,"Groq : limite de requêtes atteinte (429), attente demandée ~3297 s (limite JOURNALIÈRE : changez de modèle ou de fournisseur). {""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` i"
-ae_detail_produit,échec : génération des scénarios,,,,,,,,,,,,,"Groq : limite de requêtes atteinte (429), attente demandée ~1623 s (limite JOURNALIÈRE : changez de modèle ou de fournisseur). {""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` i"
-ae_formulaire_de_contact,échec : génération des scénarios,,,,,,,,,,,,,"Groq : limite de requêtes atteinte (429), attente demandée ~1194 s (limite JOURNALIÈRE : changez de modèle ou de fournisseur). {""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` i"
-ae_panier,échec : génération des scénarios,,,,,,,,,,,,,"Groq : limite de requêtes atteinte (429), attente demandée ~1641 s (limite JOURNALIÈRE : changez de modèle ou de fournisseur). {""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` i"
-ae_recherche_de_produits,échec : génération des scénarios,,,,,,,,,,,,,"Groq : limite de requêtes atteinte (429), attente demandée ~1621 s (limite JOURNALIÈRE : changez de modèle ou de fournisseur). {""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` i"
+deconnexion,ok,2,90.0,,100.0,100.0,100.0,100.0,,,1,1,,
+panier,ok,7,100.0,,100.0,100.0,100.0,100.0,71.0,1,1,2,,

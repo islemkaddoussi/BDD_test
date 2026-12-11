@@ -1,23 +1,19 @@
 Feature: Logout
 
-  Background:
-    Given I am on the "Automation Exercise - Signup / Login" page
-    When I fill "Email Address" with "islem.kaddoussi@enis.tn"
-    And I fill "Password" with "7KOUNAMATATA"
-    And I click the button "Login"
-    Then I should see the link "Logout"
-
   @AC1
-  Scenario: User is redirected to login page after clicking Logout
-    When I click the link "Logout"
+  Scenario: User clicks Logout and returns to the login page
+    Given I am logged in with username "islem.kaddoussi@enis.tn" and password "7akounamatata"
+    When I click on the link "Logout"
     Then I see the page title "Login to your account"
 
   @AC2
-  Scenario: Signup / Login link is displayed after logout
-    When I click the link "Logout"
-    Then I see the link "Signup / Login"
+  Scenario: After logout, the Signup / Login link is displayed
+    Given I am logged in with username "islem.kaddoussi@enis.tn" and password "7akounamatata"
+    When I click on the link "Logout"
+    Then I see the link "Signup / Login" in the navigation bar
 
   @AC3
-  Scenario: Logged in as text is not displayed after logout
-    When I click the link "Logout"
-    Then I should not see the text "Logged in as"
+  Scenario: After logout, the "Logged in as" text is no longer displayed
+    Given I am logged in with username "islem.kaddoussi@enis.tn" and password "7akounamatata"
+    When I click on the link "Logout"
+    Then I do not see the text "Logged in as"

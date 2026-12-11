@@ -5,6 +5,7 @@
       "scenario": "Open product detail from the product list",
       "step": "I see the label \"Brand\"",
       "mutated": true,
+      "ignored": false,
       "statut": "détecté",
       "cause": ""
     },
@@ -12,6 +13,7 @@
       "scenario": "Product detail page displays all required information",
       "step": null,
       "mutated": false,
+      "ignored": false,
       "statut": "non mutable",
       "cause": ""
     },
@@ -19,6 +21,7 @@
       "scenario": "Add product to cart from product detail page",
       "step": null,
       "mutated": false,
+      "ignored": false,
       "statut": "non mutable",
       "cause": ""
     }
@@ -28,5 +31,6 @@
   "survivants": 0,
   "indetermines": 0,
   "non_applicables": 0,
+  "ignores": 0,
   "score_pct": 100.0
 }

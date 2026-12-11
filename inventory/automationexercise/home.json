@@ -61,16 +61,30 @@
     {
       "tag": "a",
       "role": "link",
-      "label": "Signup / Login",
+      "label": "Logout",
       "type": null,
       "name": null,
       "id": null,
       "placeholder": null,
       "test_id": null,
-      "href": "/login",
+      "href": "/logout",
       "options": null,
       "context": null,
-      "locator": "get_by_role(\"link\", name=\"Signup / Login\")"
+      "locator": "get_by_role(\"link\", name=\"Logout\")"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "label": "Delete Account",
+      "type": null,
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "test_id": null,
+      "href": "/delete_account",
+      "options": null,
+      "context": null,
+      "locator": "get_by_role(\"link\", name=\"Delete Account\")"
     },
     {
       "tag": "a",

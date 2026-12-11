@@ -6,31 +6,31 @@
   "pass_rate": 1.0,
   "scenarios": [
     {
-      "scenario": "test_successful_login_with_valid_credentials",
+      "scenario": "test_successful_login_displays_logged_in_as",
       "status": "réussi",
       "cause": "",
       "detail": ""
     },
     {
-      "scenario": "test_logout_link_is_visible_after_successful_login",
+      "scenario": "test_logout_link_is_available_after_successful_login",
       "status": "réussi",
       "cause": "",
       "detail": ""
     },
     {
-      "scenario": "test_error_message_for_incorrect_password",
+      "scenario": "test_incorrect_password_shows_error_and_stays_on_login_page",
       "status": "réussi",
       "cause": "",
       "detail": ""
     },
     {
-      "scenario": "test_error_message_for_nonexistent_email",
+      "scenario": "test_nonexistent_email_shows_error_and_stays_on_login_page",
       "status": "réussi",
       "cause": "",
       "detail": ""
     },
     {
-      "scenario": "test_cannot_login_with_both_fields_empty",
+      "scenario": "test_both_fields_empty_prevents_login_and_stays_on_login_page",
       "status": "réussi",
       "cause": "",
       "detail": ""

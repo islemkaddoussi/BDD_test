@@ -23,6 +23,8 @@ REPAIR_HINTS = """Causes d'échec fréquentes :
   et teste l'état avant d'agir (par ex. cliquer « Add to cart » seulement si ce bouton est visible).
 - Un bouton qui change de libellé après un clic (« Add to cart » devient « Remove ») : ne le cherche plus sous l'ancien nom.
 - Un champ de connexion cherché alors que la page n'est plus celle de connexion.
+- Un élément désigné comme « button » alors que c'est un lien (ou l'inverse), par exemple « View Cart » : vérifie
+  son rôle dans l'inventaire, ou utilise locate(nom), qui ne dépend pas du rôle.
 - Un sélecteur ou une URL qui ne correspond pas à l'inventaire."""
 
 
@@ -78,9 +80,14 @@ def repair(feature: Path, app: str, summary: dict, rounds: int = 2) -> tuple[dic
         info["tours"] = r
         new = rn.run(feature, app)
         info["historique"].append({"tour": r, "reussis_avant": best["passed"], "reussis_apres": new["passed"]})
-        if new["passed"] > best["passed"]:
+        was_ok = {x["scenario"] for x in best["scenarios"] if x["status"] == "réussi"}
+        now_ok = {x["scenario"] for x in new["scenarios"] if x["status"] == "réussi"}
+        regressed = sorted(was_ok - now_ok)           # un scénario qui réussissait ne doit pas se mettre à échouer
+        if regressed:
+            info["historique"][-1]["regression"] = regressed
+        if new["passed"] > best["passed"] and not regressed:
             best_code, best = code, new
-        else:                                         # pas d'amélioration : retour à la meilleure version
+        else:                                         # pas d'amélioration (ou régression) : retour à la meilleure version
             _write(steps_file, feature, best_code)
             (ROOT / "results" / f"run_{stem}.json").write_text(
                 json.dumps(best, ensure_ascii=False, indent=2), encoding="utf-8")

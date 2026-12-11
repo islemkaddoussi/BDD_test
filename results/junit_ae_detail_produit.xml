@@ -1,14 +1,35 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="57.750" timestamp="2026-12-09T10:34:58.969895+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_ae_detail_produit" name="test_open_product_detail_from_the_product_list" time="23.928" /><testcase classname="steps.test_ae_detail_produit" name="test_product_detail_page_displays_all_required_information" time="21.223"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(&quot;Price&quot;).first with timeout 5000ms&#10;  - waiting for get_by_text(&quot;Price&quot;).first&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;Website for automation practice&quot;:&#10;    - /url: /&#10;    - img &quot;Website for automation practice&quot;&#10;  - list:&#10;    - listitem:&#10;      - link &quot; Home&quot;:&#10;        - /url: /&#10;    - listitem:&#10;      - link &quot; Products&quot;:&#10;        - /url: /products&#10;[+90 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="34.274" timestamp="2026-12-09T17:07:40.674668+01:00" hostname="DESKTOP-KV24GCI"><testcase classname="steps.test_ae_detail_produit" name="test_open_product_detail_from_the_product_list" time="11.829"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;link&quot;, name=&quot;View Product&quot;).first">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
     fixture_result = fixturefunc(**kwargs)
                      ^^^^^^^^^^^^^^^^^^^^^
-steps\test_ae_detail_produit.py:52: in see_product_price
-    expect(page.get_by_text("Price").first).to_be_visible()
+steps\test_ae_detail_produit.py:17: in click_first_link
+    locate(link).click()
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.
+E   Call log:
+E     - waiting for get_by_role("link", name="View Product").first</failure></testcase><testcase classname="steps.test_ae_detail_produit" name="test_product_detail_page_displays_all_required_information" time="10.283"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(re.compile(r&quot;\$\d+&quot;)).first with timeout 5000ms&#10;  - waiting for get_by_text(re.compile(r&quot;\$\d+&quot;)).first&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;Website for automation practice&quot;:&#10;    - /url: /&#10;    - img &quot;Website for automation practice&quot;&#10;  - list:&#10;    - listitem:&#10;      - link &quot; Home&quot;:&#10;        - /url: /&#10;    - listitem:&#10;      - link &quot; Products&quot;:&#10;[+91 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+steps\test_ae_detail_produit.py:53: in see_product_price
+    expect(page.get_by_text(re.compile(r"\$\d+")).first).to_be_visible()
 E   AssertionError: Locator expected to be visible
 E   Actual value: None
 E   Error: element(s) not found 
 E   Call log:
-E     - Expect "to_be_visible" get_by_text("Price").first with timeout 5000ms
-E     - waiting for get_by_text("Price").first
+E     - Expect "to_be_visible" get_by_text(re.compile(r"\$\d+")).first with timeout 5000ms
+E     - waiting for get_by_text(re.compile(r"\$\d+")).first
 E   
 E   Aria snapshot:
 E   - banner:
@@ -100,10 +121,7 @@ E   - textbox "Email Address"
 E   - textbox "Add Review Here!"
 E   - button "Submit"
 E   - insertion:
-E     - heading "These are topics related to the article that might interest you" [level=2]: Discover more
-E     - link "Software Testing Services"
-E     - link "API Testing Tools"
-E     - link "Test Case Management"
+E     - iframe
 E   - contentinfo:
 E     - heading "Subscription" [level=2]
 E     - textbox "Your email address"
@@ -111,11 +129,14 @@ E     - button ""
 E     - paragraph: Get the most recent updates from our site and be updated your self...
 E     - paragraph: Copyright © 2021 All rights reserved
 E     - insertion:
-E       - iframe</failure></testcase><testcase classname="steps.test_ae_detail_produit" name="test_add_product_to_cart_from_product_detail_page" time="12.129"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(&quot;Blue Top&quot;).first with timeout 5000ms&#10;  - waiting for get_by_text(&quot;Blue Top&quot;).first&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;Website for automation practice&quot;:&#10;    - /url: /&#10;    - img &quot;Website for automation practice&quot;&#10;  - list:&#10;    - listitem:&#10;      - link &quot; Home&quot;:&#10;        - /url: /&#10;    - listitem:&#10;      - link &quot; Products&quot;:&#10;        - /url: /products&#10;[+41 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
+E       - heading "These are topics related to the article that might interest you" [level=2]: Discover more
+E       - link "Software Testing Services"
+E       - link "API Testing Tools"
+E       - link "Test Case Management"</failure></testcase><testcase classname="steps.test_ae_detail_produit" name="test_add_product_to_cart_from_product_detail_page" time="11.471"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(&quot;Blue Top&quot;).first with timeout 5000ms&#10;  - waiting for get_by_text(&quot;Blue Top&quot;).first&#10;&#10;Aria snapshot:&#10;- banner:&#10;  - link &quot;Website for automation practice&quot;:&#10;    - /url: /&#10;    - img &quot;Website for automation practice&quot;&#10;  - list:&#10;    - listitem:&#10;      - link &quot; Home&quot;:&#10;        - /url: /&#10;    - listitem:&#10;      - link &quot; Products&quot;:&#10;        - /url: /products&#10;[+41 more lines; full report in element text]">.venv\Lib\site-packages\_pytest\fixtures.py:1074: in call_fixture_func
     fixture_result = fixturefunc(**kwargs)
                      ^^^^^^^^^^^^^^^^^^^^^
-steps\test_ae_detail_produit.py:72: in see_product_in_cart
-    expect(page.get_by_text("Blue Top").first).to_be_visible()
+steps\test_ae_detail_produit.py:74: in see_product_in_cart
+    expect(page.get_by_text("Blue Top", exact=False).first).to_be_visible()
 E   AssertionError: Locator expected to be visible
 E   Actual value: None
 E   Error: element(s) not found 

@@ -1,4 +1,16 @@
+# secrets et environnement
 .env
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# résultats générés (peuvent contenir des identifiants de test)
+results/
+reports/
+inventory/
+demos/
+features/
+steps/test_*.py
+config/automationexercise.yaml
+config/*.local.yaml

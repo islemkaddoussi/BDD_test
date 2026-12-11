@@ -11,7 +11,7 @@ import os
 import re
 from pathlib import Path
 
-from src.generate import format_test_data, load_config
+from src.generate import compress_lines, format_test_data, load_config
 from src.llm import LLMError, complete
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,6 +53,7 @@ def inventory_with_locators(app: str) -> str:
     for f in sorted(folder.glob("*.json")):
         data = json.loads(f.read_text(encoding="utf-8"))
         lines.append(f"Page « {data['title']} » ({data['url']}) :")
+        entries = []
         for el in data["elements"]:
             extra = ""
             if el.get("context"):
@@ -61,7 +62,8 @@ def inventory_with_locators(app: str) -> str:
                 extra += " options : " + " | ".join(f"« {o} »" for o in el["options"])
             if el.get("revealed_by"):
                 extra += f" (visible seulement après un clic sur « {el['revealed_by']} »)"
-            lines.append(f"  - {el['role']} « {el['label']} »{extra} -> {el['locator']}")
+            entries.append((el["role"], el["label"], f"  - {el['role']} « {el['label']} »{extra} -> {el['locator']}"))
+        lines += compress_lines(entries)
         for pr in data.get("probes", []):
             msgs = " | ".join(pr["messages"]) if pr["messages"] else "aucun message"
             stay = "reste sur la page de connexion" if pr["stayed_on_login_page"] else f"va sur {pr['url_after']}"
@@ -133,12 +135,40 @@ def undeclared_fixtures(code: str) -> list[tuple[str, list[str]]]:
     return out
 
 
+ALLOWED_IMPORTS = {"re", "time", "json", "math", "datetime", "random", "string", "typing", "collections",
+                   "pytest", "pytest_bdd", "playwright"}
+FORBIDDEN_CALLS = {"eval", "exec", "compile", "__import__", "open"}
+
+
+def unsafe_code(code: str) -> list[str]:
+    """Le code vient d'un LLM et sera exécuté : on refuse tout import hors liste blanche (os, subprocess, requests...)
+    et les appels eval/exec/open. Retourne la liste des problèmes (vide si le code est acceptable)."""
+    problems = []
+    for node in ast.walk(ast.parse(code)):
+        if isinstance(node, ast.Import):
+            mods = [a.name for a in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            mods = [node.module or ""] if node.level == 0 else ["."]
+        else:
+            mods = []
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_CALLS):
+                problems.append(f"appel interdit : {node.func.id}()")
+        for m in mods:
+            if m.split(".")[0] not in ALLOWED_IMPORTS:
+                problems.append(f"import interdit : {m or 'relatif'}")
+    return list(dict.fromkeys(problems))
+
+
 def check_code(code: str, steps: list[tuple[str, str]]) -> str | None:
     """None si le code est valide et couvre tous les steps, sinon description du problème."""
     try:
         patterns = step_patterns(code)
     except SyntaxError as e:
         return f"Erreur de syntaxe Python : {e}"
+    unsafe = unsafe_code(code)
+    if unsafe:
+        return ("Le code contient des éléments non autorisés (seuls re, time, json, math, datetime, random, string, "
+                "typing, collections, pytest, pytest_bdd et playwright sont permis) :\n" + "\n".join(f"- {u}" for u in unsafe))
     missing = undefined_steps(steps, patterns)
     if missing:
         listing = "\n".join(f'- @{t}  "{s}"' for t, s in missing)

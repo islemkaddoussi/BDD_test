@@ -10,11 +10,13 @@ Sortie : résumé affiché + results/eval_<nom>.json
 """
 import argparse
 import json
+import os
 import re
+from contextlib import contextmanager
 from pathlib import Path
 
 from src.build_steps import feature_steps, step_patterns, undefined_steps
-from src.llm import complete
+from src.llm import complete, resolve_provider
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -106,16 +108,62 @@ def evaluate_clarity(scenarios: list[dict]) -> dict:
     }
 
 
-def llm_judge(feature_text: str) -> dict:
-    """Note chaque scénario de 1 à 5 (clarté, non-ambiguïté, atomicité) avec un LLM."""
-    prompt = (ROOT / "prompts" / "judge_clarity.md").read_text(encoding="utf-8").replace("<<FEATURE>>", feature_text)
+MODEL_VAR = {"groq": "GROQ_MODEL", "ollama": "OLLAMA_MODEL", "anthropic": "ANTHROPIC_MODEL"}
+
+
+@contextmanager
+def judge_model():
+    """Si JUDGE_MODEL est défini, le juge utilise ce modèle (chez le même fournisseur) au lieu de celui qui génère
+    les scénarios : un modèle qui note son propre travail est indulgent. Retourne (modèle utilisé, distinct ?)."""
+    provider = resolve_provider()
+    var = MODEL_VAR[provider]
+    generator = os.getenv(var)
+    judge = os.getenv("JUDGE_MODEL")
+    if not judge:
+        yield generator, False
+        return
+    os.environ[var] = judge
     try:
-        raw, provider = complete("Tu réponds uniquement par un objet JSON valide.", prompt, max_tokens=2000)
+        yield judge, judge != generator
+    finally:
+        if generator is None:
+            os.environ.pop(var, None)
+        else:
+            os.environ[var] = generator
+
+
+JUDGE_CONTEXT = """
+
+CONTEXTE MÉTIER (à utiliser pour juger) :
+User story et critères d'acceptation :
+<<STORY>>
+
+En plus des trois notes demandées ci-dessus, ajoute dans chaque objet de "scenarios" le champ
+"fidelite" (entier de 1 à 5) : le scénario vérifie-t-il réellement le critère d'acceptation indiqué par son tag
+@AC<n> (5 = oui, fidèlement ; 1 = hors sujet ou tag incohérent) ? Le reste du format JSON est inchangé."""
+
+
+def llm_judge(feature_text: str, story_text: str | None = None) -> dict:
+    """Note chaque scénario de 1 à 5 (clarté, non-ambiguïté, atomicité) avec un LLM.
+    Si la story est fournie, le juge reçoit aussi ses critères d'acceptation (contexte métier) et note la
+    « fidélité » de chaque scénario au critère qu'il déclare couvrir.
+    Par défaut c'est le MÊME modèle que celui qui génère (biais d'auto-évaluation) ; JUDGE_MODEL permet d'en changer."""
+    prompt = (ROOT / "prompts" / "judge_clarity.md").read_text(encoding="utf-8").replace("<<FEATURE>>", feature_text)
+    if story_text:
+        prompt += JUDGE_CONTEXT.replace("<<STORY>>", story_text.strip())
+    try:
+        with judge_model() as (model, distinct):
+            raw, provider = complete("Tu réponds uniquement par un objet JSON valide.", prompt, max_tokens=2000)
         data = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
         rows = data["scenarios"]
         keys = ("clarte", "non_ambiguite", "atomicite")
         mean = sum(r[k] for r in rows for k in keys) / (len(rows) * len(keys))
-        return {"fournisseur": provider, "moyenne_sur_5": round(mean, 2), "scenarios": rows}
+        out = {"fournisseur": provider, "modele": model, "modele_distinct_du_generateur": distinct,
+               "avec_contexte_story": bool(story_text), "moyenne_sur_5": round(mean, 2), "scenarios": rows}
+        fid = [r["fidelite"] for r in rows if isinstance(r.get("fidelite"), (int, float))]
+        if fid:
+            out["fidelite_moyenne_sur_5"] = round(sum(fid) / len(fid), 2)
+        return out
     except Exception as e:  # juge facultatif : ne doit jamais bloquer l'évaluation
         return {"erreur": f"{type(e).__name__}: {e}"}
 
@@ -171,6 +219,42 @@ def evaluate_execution(stem: str, steps: list[tuple[str, str]]) -> dict:
 
 # ---------- 3. couverture ----------
 
+STOP = {"avec", "dans", "pour", "dont", "sans", "sont", "être", "peut", "doit", "plus", "vers", "chaque", "tout", "tous",
+        "page", "that", "with", "from", "when", "then", "given", "the", "and", "user", "utilisateur", "affiche",
+        "afficher", "voir", "vois", "suis", "sur", "les", "des", "une", "est", "que", "qui", "pas"}
+SUSPECT_BELOW = 0.2         # moins de 20 % des mots significatifs du critère retrouvés dans le scénario
+
+
+def _tokens(text: str) -> set[str]:
+    """Mots significatifs, tronqués à 5 lettres (racine grossière : « panier »/« paniers », « search »/« searching »)."""
+    words = re.findall(r"[0-9a-zà-ÿ]+", text.lower())
+    return {w[:5] for w in words if len(w) >= 4 and w not in STOP}
+
+
+def tag_coherence(criteria: dict[str, str], scenarios: list[dict]) -> list[dict]:
+    """Limite n°2 : la couverture repose sur les tags @AC<n> écrits par le LLM. Contrôle lexical (approximatif) :
+    un scénario dont le texte partage très peu de mots avec le critère qu'il déclare couvrir est signalé « à vérifier »
+    (avec le critère qui lui correspond le mieux, s'il y en a un). Ce n'est pas une preuve, juste une alerte."""
+    ctoks = {ac: _tokens(text) for ac, text in criteria.items()}
+    suspects = []
+    for sc in scenarios:
+        stoks = _tokens(sc["name"] + " " + " ".join(st["text"] for st in sc["steps"]))
+        score = {ac: (len(t & stoks) / len(t) if t else 1.0) for ac, t in ctoks.items()}
+        for tag in sc["tags"]:
+            if tag in score and score[tag] < SUSPECT_BELOW:
+                best = max(score, key=score.get)
+                suspects.append({"scenario": sc["name"], "tag": tag, "similarite": round(score[tag], 2),
+                                 "mieux_correspond": best if best != tag and score[best] >= SUSPECT_BELOW else None})
+    return suspects
+
+
+COVERAGE_NOTE = (
+    "« Couvert » = au moins un scénario porte le tag du critère (déclaratif). « Vérifié » exige que TOUS les scénarios "
+    "de ce critère réussissent : choix volontairement strict, car un critère n'est garanti que si chacun de ses "
+    "scénarios passe ; un seul échec laisse une partie du critère non démontrée. « Partiel » (au moins un scénario "
+    "réussi) est donné en plus pour mesurer l'écart.")
+
+
 def evaluate_coverage(criteria: dict[str, str], scenarios: list[dict], stem: str) -> dict:
     run = load_json(ROOT / "results" / f"run_{stem}.json")
     status = {}
@@ -190,34 +274,52 @@ def evaluate_coverage(criteria: dict[str, str], scenarios: list[dict], stem: str
             else:
                 unknown_tags.add(ac)
 
+    ok = lambda sc: status.get(norm(sc["name"])) == "réussi"
     covered = [ac for ac, scs in by_ac.items() if scs]
-    verified = [ac for ac in covered
-                if all(status.get(norm(sc["name"])) == "réussi" for sc in by_ac[ac])] if run else None
+    verified = [ac for ac in covered if all(ok(sc) for sc in by_ac[ac])] if run else None
+    partial = [ac for ac in covered if any(ok(sc) for sc in by_ac[ac])] if run else None
+    share = lambda items: (round(100 * len(items) / len(criteria), 1) if criteria else None) if run else None
     return {
         "criteres_total": len(criteria),
         "criteres_couverts": len(covered),
         "couverture_pct": round(100 * len(covered) / len(criteria), 1) if criteria else None,
         "criteres_non_couverts": [ac for ac in criteria if ac not in covered],
-        "couverture_verifiee_pct": (round(100 * len(verified) / len(criteria), 1) if criteria else None) if run else None,
+        "couverture_verifiee_pct": share(verified),
+        "couverture_partielle_pct": share(partial),
+        "criteres_partiellement_verifies": [ac for ac in (partial or []) if ac not in (verified or [])],
         "scenarios_par_critere": {ac: len(scs) for ac, scs in by_ac.items()},
         "scenarios_sans_tag": untagged,
         "tags_inconnus": sorted(unknown_tags),
+        "tags_suspects": tag_coherence(criteria, scenarios),
+        "note_methode": COVERAGE_NOTE,
     }
 
 
 # ---------- programme ----------
 
+LIMITES = {
+    "clarte": "Le score de clarté mesure des règles structurelles (ordre Given/When/Then, longueur, absence de détail "
+              "technique...), pas la clarté ressentie par un lecteur humain ; le juge LLM n'est qu'un second indicateur.",
+    "couverture": "La couverture dépend des tags @AC<n> posés par le LLM : « tags_suspects » signale les incohérences "
+                  "probables, mais seule une relecture humaine les confirme.",
+    "juge": "Le juge LLM reçoit la story et ses critères (contexte métier), mais il reste un modèle : sa note est un "
+            "indicateur, pas une vérité ; utiliser JUDGE_MODEL pour un juge distinct du générateur.",
+}
+
+
 def evaluate(story: Path, feature: Path, judge: bool = False) -> dict:
     feature_text = feature.read_text(encoding="utf-8")
+    story_text = story.read_text(encoding="utf-8")
     scenarios = parse_feature(feature_text)
     result = {
         "story": str(story), "feature": str(feature), "scenarios": len(scenarios),
         "clarte": evaluate_clarity(scenarios),
         "executabilite": evaluate_execution(feature.stem, feature_steps(feature_text)),
-        "couverture": evaluate_coverage(parse_story_criteria(story.read_text(encoding="utf-8")), scenarios, feature.stem),
+        "couverture": evaluate_coverage(parse_story_criteria(story_text), scenarios, feature.stem),
+        "limites": LIMITES,
     }
     if judge:
-        result["clarte"]["llm_juge"] = llm_judge(feature_text)
+        result["clarte"]["llm_juge"] = llm_judge(feature_text, story_text)
     return result
 
 
@@ -235,13 +337,18 @@ def show(r: dict) -> None:
     j = c.get("llm_juge")
     if j:
         print("  Juge LLM : " + (f"{j['moyenne_sur_5']}/5" if "moyenne_sur_5" in j else f"indisponible ({j['erreur']})"))
+        if "fidelite_moyenne_sur_5" in j:
+            print(f"  Fidélité aux critères (juge, avec la story) : {j['fidelite_moyenne_sur_5']}/5")
     print(f"\nEXÉCUTABILITÉ : steps définis {pct(e['steps_definis_pct'])} ; scénarios réussis "
           f"{e.get('scenarios_reussis', '?')}/{e.get('scenarios_total', '?')} ({pct(e['taux_reussite_pct'])})")
     for cause, n in e.get("causes_echecs", {}).items():
         print(f"  - échecs : {n} x {cause}")
     print(f"  Essais de génération : scénarios {e['essais_generation_scenarios']}, steps {e['essais_generation_steps']}")
     print(f"\nCOUVERTURE : {v['criteres_couverts']}/{v['criteres_total']} critères ({pct(v['couverture_pct'])}) ; "
-          f"vérifiée par exécution : {pct(v['couverture_verifiee_pct'])}")
+          f"vérifiée (stricte) : {pct(v['couverture_verifiee_pct'])} ; partielle : {pct(v.get('couverture_partielle_pct'))}")
+    for t in v.get("tags_suspects", []):
+        hint = f" (correspond mieux à {t['mieux_correspond']})" if t["mieux_correspond"] else ""
+        print(f"  - tag à vérifier : « {t['scenario']} » porte @{t['tag']} mais s'en rapproche peu{hint}")
     if v["criteres_non_couverts"]:
         print(f"  - non couverts : {', '.join(v['criteres_non_couverts'])}")
     if v["scenarios_sans_tag"]:

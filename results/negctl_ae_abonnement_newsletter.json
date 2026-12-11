@@ -5,7 +5,16 @@
       "scenario": "Successful subscription with a valid email",
       "step": "I see the message \"You have been successfully subscribed!\"",
       "mutated": true,
+      "ignored": false,
       "statut": "détecté",
+      "cause": ""
+    },
+    {
+      "scenario": "Subscription attempt with an empty email field",
+      "step": null,
+      "mutated": false,
+      "ignored": false,
+      "statut": "non mutable",
       "cause": ""
     }
   ],
@@ -14,5 +23,6 @@
   "survivants": 0,
   "indetermines": 0,
   "non_applicables": 0,
+  "ignores": 0,
   "score_pct": 100.0
 }

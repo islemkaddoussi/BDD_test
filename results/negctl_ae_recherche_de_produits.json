@@ -5,6 +5,7 @@
       "scenario": "All Products page displays title and products",
       "step": "I see at least one link \"View Product\"",
       "mutated": true,
+      "ignored": false,
       "statut": "détecté",
       "cause": ""
     },
@@ -12,6 +13,7 @@
       "scenario": "Search term with results shows searched title",
       "step": "I see the title \"Searched Products\"",
       "mutated": true,
+      "ignored": false,
       "statut": "détecté",
       "cause": ""
     },
@@ -19,21 +21,24 @@
       "scenario": "Search term with results displays products",
       "step": "I see at least one link \"View Product\"",
       "mutated": true,
-      "statut": "indéterminé",
-      "cause": "AssertionError: Locator expected to be visible"
+      "ignored": false,
+      "statut": "détecté",
+      "cause": ""
     },
     {
       "scenario": "Search term without results shows searched title and no products",
       "step": "I see the title \"Searched Products\"",
       "mutated": true,
+      "ignored": false,
       "statut": "détecté",
       "cause": ""
     }
   ],
   "mutables": 4,
-  "detectes": 3,
+  "detectes": 4,
   "survivants": 0,
-  "indetermines": 1,
+  "indetermines": 0,
   "non_applicables": 0,
-  "score_pct": 75.0
+  "ignores": 0,
+  "score_pct": 100.0
 }

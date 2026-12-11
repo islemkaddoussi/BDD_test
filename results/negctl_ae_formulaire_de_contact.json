@@ -4,14 +4,16 @@
     {
       "scenario": "Successful submission of the contact form",
       "step": "I see the message \"Success! Your details have been submitted successfully.\"",
-      "mutated": true,
-      "statut": "détecté",
+      "mutated": false,
+      "ignored": true,
+      "statut": "ignoré (échec initial)",
       "cause": ""
     },
     {
       "scenario": "Home link returns to the home page after submission",
       "step": null,
       "mutated": false,
+      "ignored": false,
       "statut": "non mutable",
       "cause": ""
     },
@@ -19,14 +21,16 @@
       "scenario": "Submission fails when a required field is empty",
       "step": "I remain on the \"Automation Exercise - Contact Us\" page",
       "mutated": true,
+      "ignored": false,
       "statut": "survivant",
       "cause": ""
     }
   ],
-  "mutables": 2,
-  "detectes": 1,
+  "mutables": 1,
+  "detectes": 0,
   "survivants": 1,
   "indetermines": 0,
   "non_applicables": 0,
-  "score_pct": 50.0
+  "ignores": 1,
+  "score_pct": 0.0
 }

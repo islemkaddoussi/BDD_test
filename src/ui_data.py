@@ -162,12 +162,14 @@ def discover_cmd(app: str) -> list[str]:
     return [sys.executable, "-u", "-m", "src.discover", "--config", f"config/{app}.yaml"]
 
 
-def pipeline_cmd(app: str, stories: list[str], repair: int = 2, judge: bool = False) -> list[str]:
+def pipeline_cmd(app: str, stories: list[str], repair: int = 2, judge: bool = False, pause: int = 0) -> list[str]:
     cmd = [sys.executable, "-u", "-m", "src.pipeline", "--app", app, "--only", ",".join(stories)]
     if repair:
         cmd += ["--repair", str(repair)]
     if judge:
         cmd.append("--judge")
+    if pause:
+        cmd += ["--pause", str(pause)]
     return cmd
 
 
@@ -205,6 +207,9 @@ def load_run(base: Path = ROOT, only: list[str] | None = None) -> list[dict]:
             "tours_reparation": rep["tours"] if rep else 0,
             "couverture_verifiee": v.get("couverture_verifiee_pct"),
             "couverture": v.get("couverture_pct"),
+            "couverture_partielle": v.get("couverture_partielle_pct"),
+            "tags_suspects": v.get("tags_suspects", []),
+            "fidelite_juge": c.get("llm_juge", {}).get("fidelite_moyenne_sur_5"),
             "clarte_regles": c.get("score_regles_pct"),
             "clarte_juge": c.get("llm_juge", {}).get("moyenne_sur_5"),
             "steps_definis": e.get("steps_definis_pct"),
@@ -212,6 +217,7 @@ def load_run(base: Path = ROOT, only: list[str] | None = None) -> list[dict]:
             "essais_steps": e.get("essais_generation_steps"),
             "clarte_details": c.get("scenarios", []),
             "juge_details": c.get("llm_juge", {}).get("scenarios", []),
+            "juge_info": {k: c.get("llm_juge", {}).get(k) for k in ("fournisseur", "modele", "modele_distinct_du_generateur")},
             "execution": (run or {}).get("scenarios", []),
             "causes": e.get("causes_echecs", {}),
             "criteres_non_couverts": v.get("criteres_non_couverts", []),

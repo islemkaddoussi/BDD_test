@@ -2,7 +2,7 @@
   "attempts": 1,
   "provider": "groq",
   "errors": [],
-  "steps_total": 16,
+  "steps_total": 14,
   "decorateurs_corriges": 0,
   "selecteurs_hors_inventaire": []
 }

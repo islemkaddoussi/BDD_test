@@ -1,42 +1,44 @@
 Feature: User Login
 
   @AC1
-  Scenario: Successful login with valid credentials
-    Given I am on the "Signup / Login" page
-    When I fill "Email Address" with "islem.kaddoussi@enis.tn"
-    And I fill "Password" with "7KOUNAMATATA"
-    And I click the button "Login"
-    Then I see the text "Logged in as" in the navigation bar
+  Scenario: Successful login displays "Logged in as"
+    Given I am on the login page
+    When I enter "islem.kaddoussi@enis.tn" in the field "Email Address"
+    And I enter "7akounamatata" in the field "Password"
+    And I click on the button "Login"
+    Then I see the text "Logged in as"
 
   @AC2
-  Scenario: Logout link is visible after successful login
-    Given I am logged in with valid credentials
-    When I look at the navigation bar
+  Scenario: Logout link is available after successful login
+    Given I am on the login page
+    When I enter "islem.kaddoussi@enis.tn" in the field "Email Address"
+    And I enter "7akounamatata" in the field "Password"
+    And I click on the button "Login"
     Then I see the link "Logout"
 
   @AC3
-  Scenario: Login fails with incorrect password
-    Given I am on the "Signup / Login" page
-    When I fill "Email Address" with "islem.kaddoussi@enis.tn"
-    And I fill "Password" with "wrong_password_123"
-    And I click the button "Login"
+  Scenario: Incorrect password shows error and stays on login page
+    Given I am on the login page
+    When I enter "islem.kaddoussi@enis.tn" in the field "Email Address"
+    And I enter "wrong_password_123" in the field "Password"
+    And I click on the button "Login"
     Then I see the message "Your email or password is incorrect!"
-    And I remain on the "Signup / Login" page
+    And I stay on the login page
 
   @AC4
-  Scenario: Login fails with non‑existent email
-    Given I am on the "Signup / Login" page
-    When I fill "Email Address" with "inconnu.987654@example.com"
-    And I fill "Password" with "Passw0rd!"
-    And I click the button "Login"
+  Scenario: Non‑existent email shows error and stays on login page
+    Given I am on the login page
+    When I enter "inconnu.987654@example.com" in the field "Email Address"
+    And I enter "Passw0rd!" in the field "Password"
+    And I click on the button "Login"
     Then I see the message "Your email or password is incorrect!"
-    And I remain on the "Signup / Login" page
+    And I stay on the login page
 
   @AC5
-  Scenario: Login attempt with both fields empty
-    Given I am on the "Signup / Login" page
+  Scenario: Both fields empty prevents login and stays on login page
+    Given I am on the login page
     When I leave the field "Email Address" empty
     And I leave the field "Password" empty
-    And I click the button "Login"
-    Then no error message is displayed
-    And I remain on the "Signup / Login" page
+    And I click on the button "Login"
+    Then I see no message
+    And I stay on the login page

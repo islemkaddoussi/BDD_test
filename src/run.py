@@ -17,6 +17,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def _safe_print(text: str) -> None:
+    """Affiche sans planter si la console (cp1252 sous Windows) ne sait pas encoder certains caractères."""
+    enc = sys.stdout.encoding or "utf-8"
+    print(text.encode(enc, "replace").decode(enc, "replace"))
+
+
 def _cause(problem) -> str:
     """Cause d'un échec : première ligne « E ... » de la trace pytest (le vrai message d'erreur),
     à défaut le message du rapport."""
@@ -69,6 +75,7 @@ def run(feature: Path, app: str, headed: bool = False, quiet: bool = False) -> d
     (ROOT / "reports").mkdir(exist_ok=True)
     junit = ROOT / "results" / f"junit_{stem}.xml"
 
+    junit.unlink(missing_ok=True)     # sinon une erreur de collecte relirait le rapport d'une exécution précédente
     cmd = [sys.executable, "-m", "pytest", str(test_file), f"--junitxml={junit}", "-q", "--tb=short"]
     try:
         import pytest_html  # noqa: F401
@@ -76,12 +83,15 @@ def run(feature: Path, app: str, headed: bool = False, quiet: bool = False) -> d
     except ImportError:
         pass
 
-    env = {**os.environ, "STORY2BDD_APP": app, "HEADED": "1" if headed else "0"}
-    proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
+    # pytest écrit en UTF-8 ; sans cela, Windows décode sa sortie en cp1252 et plante sur certains caractères.
+    env = {**os.environ, "STORY2BDD_APP": app, "HEADED": "1" if headed else "0",
+           "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out, err = proc.stdout or "", proc.stderr or ""
     if not quiet:
-        print(proc.stdout[-3000:])
+        _safe_print(out[-3000:])
     if not junit.exists():
-        raise SystemExit("pytest n'a produit aucun résultat (erreur de collecte ?) :\n" + proc.stdout[-1500:] + proc.stderr[-1500:])
+        raise SystemExit("pytest n'a produit aucun résultat (erreur de collecte ?) :\n" + out[-1500:] + err[-1500:])
 
     scenarios = parse_junit(junit)
     passed = sum(s["status"] == "réussi" for s in scenarios)

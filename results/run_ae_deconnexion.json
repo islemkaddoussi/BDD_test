@@ -6,19 +6,19 @@
   "pass_rate": 1.0,
   "scenarios": [
     {
-      "scenario": "test_return_to_login_page_after_logout",
+      "scenario": "test_user_clicks_logout_and_returns_to_the_login_page",
       "status": "réussi",
       "cause": "",
       "detail": ""
     },
     {
-      "scenario": "test_signup__login_link_is_visible_after_logout",
+      "scenario": "test_after_logout_the_signup__login_link_is_displayed",
       "status": "réussi",
       "cause": "",
       "detail": ""
     },
     {
-      "scenario": "test_logged_in_as_text_disappears_after_logout",
+      "scenario": "test_after_logout_the_logged_in_as_text_is_no_longer_displayed",
       "status": "réussi",
       "cause": "",
       "detail": ""

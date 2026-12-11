@@ -75,7 +75,14 @@ def render_results(rows: list[dict]) -> None:
                     st.download_button("Télécharger le rapport de tests (HTML)", r["rapport_html"].read_bytes(),
                                        file_name=r["rapport_html"].name, mime="text/html", key=f"rep_{r['story']}")
             with tabs[2]:
-                st.write(f"Règles respectées : {fmt(r['clarte_regles'])} ; juge LLM : {fmt(r['clarte_juge'], '/5')}")
+                st.write(f"Règles respectées (calcul déterministe, 10 règles) : {fmt(r['clarte_regles'])} ; "
+                         f"juge LLM : {fmt(r['clarte_juge'], '/5')}")
+                ji = r["juge_info"]
+                if ji.get("modele") or ji.get("fournisseur"):
+                    st.caption(f"Juge : {ji.get('fournisseur') or '?'} / {ji.get('modele') or '?'} — "
+                               + ("modèle différent de celui qui génère les scénarios."
+                                  if ji.get("modele_distinct_du_generateur") else
+                                  "le même modèle que celui qui génère les scénarios (biais d'auto-évaluation possible)."))
                 bad = [d for d in r["clarte_details"] if d["echecs"]]
                 for d in bad:
                     st.write(f"- {d['scenario']} : {', '.join(d['echecs'])}")
@@ -132,6 +139,7 @@ def analysis_page() -> None:
         o1, o2 = st.columns(2)
         repair = o1.slider("Tours de réparation automatique", 0, 3, 2)
         judge = o2.checkbox("Noter la clarté avec un LLM juge (plus d'appels au LLM)", value=False)
+        pause = st.slider("Pause entre deux stories (secondes) : évite les limites de requêtes du fournisseur LLM", 0, 60, 15)
         negctl = st.checkbox("Contrôle négatif : vérifier que les tests détectent vraiment une erreur "
                              "(ré-exécute les tests avec une valeur attendue falsifiée, sans appel au LLM)", value=True)
         go = st.form_submit_button("Lancer l'analyse", type="primary")
@@ -171,11 +179,16 @@ def analysis_page() -> None:
                 status.update(label="La découverte a échoué (voir le journal)", state="error")
                 return
             st.write("2. Génération, exécution, réparation et évaluation")
-            ud.run_command(ud.pipeline_cmd(app, names, repair, judge), on_line)
+            rc = ud.run_command(ud.pipeline_cmd(app, names, repair, judge, pause), on_line)
             if negctl:
                 st.write("3. Contrôle négatif")
                 ud.run_command(ud.negctl_cmd(app, names), on_line)
-            status.update(label="Analyse terminée", state="complete")
+            done = len(ud.load_run(ud.ROOT, names))
+            if rc != 0 or done < len(names):
+                status.update(label=f"Analyse incomplète : {done}/{len(names)} stories évaluées (voir le journal)",
+                              state="error")
+            else:
+                status.update(label=f"Analyse terminée : {done}/{len(names)} stories évaluées", state="complete")
         st.session_state["last_run"] = {"app": app, "url": cfg["base_url"], "stories": names}
 
     last = st.session_state.get("last_run")

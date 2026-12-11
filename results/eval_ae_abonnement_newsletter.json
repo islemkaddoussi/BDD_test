@@ -1,34 +1,51 @@
 {
   "story": "D:\\documents\\BDD_test\\stories\\ae_abonnement_newsletter.md",
   "feature": "D:\\documents\\BDD_test\\features\\ae_abonnement_newsletter.feature",
-  "scenarios": 1,
+  "scenarios": 2,
   "clarte": {
     "score_regles_pct": 100.0,
     "scenarios": [
       {
         "scenario": "Successful subscription with a valid email",
         "echecs": []
+      },
+      {
+        "scenario": "Subscription attempt with an empty email field",
+        "echecs": []
       }
     ],
     "llm_juge": {
       "fournisseur": "groq",
-      "moyenne_sur_5": 5.0,
+      "modele": "qwen/qwen3.8-27b",
+      "modele_distinct_du_generateur": true,
+      "avec_contexte_story": true,
+      "moyenne_sur_5": 4.83,
       "scenarios": [
         {
           "name": "Successful subscription with a valid email",
           "clarte": 5,
           "non_ambiguite": 5,
           "atomicite": 5,
-          "commentaire": "Scénario limpide, sans ambiguïté et ne teste qu'un seul comportement."
+          "fidelite": 5,
+          "commentaire": "Le scénario est limpide, précis sur l'email et le message attendu, et teste un seul flux de succès conforme à l'AC1."
+        },
+        {
+          "name": "Subscription attempt with an empty email field",
+          "clarte": 5,
+          "non_ambiguite": 4,
+          "atomicite": 5,
+          "fidelite": 1,
+          "commentaire": "Bien que clair et atomique, ce scénario teste un cas d'erreur (champ vide) qui n'est pas couvert par le critère d'acceptation AC1 qui ne décrit que le succès avec un email valide."
         }
-      ]
+      ],
+      "fidelite_moyenne_sur_5": 3.0
     }
   },
   "executabilite": {
     "steps_definis_pct": 100.0,
     "steps_sans_definition": [],
-    "scenarios_total": 1,
-    "scenarios_reussis": 1,
+    "scenarios_total": 2,
+    "scenarios_reussis": 2,
     "taux_reussite_pct": 100.0,
     "causes_echecs": {},
     "essais_generation_scenarios": 1,
@@ -40,10 +57,19 @@
     "couverture_pct": 100.0,
     "criteres_non_couverts": [],
     "couverture_verifiee_pct": 100.0,
+    "couverture_partielle_pct": 100.0,
+    "criteres_partiellement_verifies": [],
     "scenarios_par_critere": {
-      "AC1": 1
+      "AC1": 2
     },
     "scenarios_sans_tag": [],
-    "tags_inconnus": []
+    "tags_inconnus": [],
+    "tags_suspects": [],
+    "note_methode": "« Couvert » = au moins un scénario porte le tag du critère (déclaratif). « Vérifié » exige que TOUS les scénarios de ce critère réussissent : choix volontairement strict, car un critère n'est garanti que si chacun de ses scénarios passe ; un seul échec laisse une partie du critère non démontrée. « Partiel » (au moins un scénario réussi) est donné en plus pour mesurer l'écart."
+  },
+  "limites": {
+    "clarte": "Le score de clarté mesure des règles structurelles (ordre Given/When/Then, longueur, absence de détail technique...), pas la clarté ressentie par un lecteur humain ; le juge LLM n'est qu'un second indicateur.",
+    "couverture": "La couverture dépend des tags @AC<n> posés par le LLM : « tags_suspects » signale les incohérences probables, mais seule une relecture humaine les confirme.",
+    "juge": "Le juge LLM reçoit la story et ses critères (contexte métier), mais il reste un modèle : sa note est un indicateur, pas une vérité ; utiliser JUDGE_MODEL pour un juge distinct du générateur."
   }
 }

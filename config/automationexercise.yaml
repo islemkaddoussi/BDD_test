@@ -1,34 +1,19 @@
-# Généré par l'interface (app.py).
+# 
+
+# Exemple SANS secrets. Copiez en config/automationexercise.yaml (ignoré par git) et renseignez un compte de test.
 name: automationexercise
 base_url: https://automationexercise.com
-language: anglais
+language: français
 login:
   url: /login
   username_field: Email Address
   password_field: Password
   submit_button: Login
-  username: islem.kaddoussi@enis.tn
-  password: 7KOUNAMATATA
+  username: TON_EMAIL
+  password: TON_MOT_DE_PASSE
 test_data:
   valid_user:
-    username: islem.kaddoussi@enis.tn
-    password: 7KOUNAMATATA
+    username: TON_EMAIL
+    password: TON_MOT_DE_PASSE
   wrong_password: wrong_password_123
-  unknown_user:
-    username: inconnu.987654@example.com
-    password: Passw0rd!
-  search_terms:
-    with_results: dress
-    without_results: zzzzzz
-  contact_form:
-    name: Test User
-    email: test.user@example.com
-    subject: Question about an order
-    message: Hello, this is an automated test message.
-  subscription_email: test.user@example.com
-pages_to_discover:
-- /
-- /products
-- /product_details/1
-- /view_cart
-- /contact_us
+pages_to_discover: []

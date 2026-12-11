@@ -1,12 +1,18 @@
 {
   "feature": "D:\\documents\\BDD_test\\features\\ae_abonnement_newsletter.feature",
   "app": "automationexercise",
-  "total": 1,
-  "passed": 1,
+  "total": 2,
+  "passed": 2,
   "pass_rate": 1.0,
   "scenarios": [
     {
       "scenario": "test_successful_subscription_with_a_valid_email",
+      "status": "réussi",
+      "cause": "",
+      "detail": ""
+    },
+    {
+      "scenario": "test_subscription_attempt_with_an_empty_email_field",
       "status": "réussi",
       "cause": "",
       "detail": ""

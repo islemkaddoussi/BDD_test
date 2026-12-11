@@ -24,16 +24,20 @@ BOGUS = "ZZ_INEXISTANT_ZZ"
 SC_RE = re.compile(r"^\s*(?:Scenario Outline|Scenario):\s*(.+?)\s*$")
 STEP_RE = re.compile(r"^\s*(Given|When|Then|And|But)\s+(.+?)\s*$")
 QUOTED = re.compile(r'"([^"]*)"')
-NEGATIVE = re.compile(r"\b(not|no|never|without|absent|disappear\w*|hidden|gone|cannot|empty|none)\b|n't\b", re.I)
+NEGATIVE = re.compile(
+    r"\b(not|no|never|without|absent|disappear\w*|hidden|gone|cannot|empty|none"
+    r"|pas|jamais|aucune?|sans|absente?|disparaît|disparait|disparu\w*|vide|invisible|masquée?|cachée?|introuvable)\b"
+    r"|n't\b|\bn['’]\w+\s+plus\b", re.I)
 
 
 def norm(s: str) -> str:
     return re.sub(r"[^0-9a-zà-ÿ]", "", s.lower())
 
 
-def mutate_feature(text: str) -> tuple[str, list[dict]]:
-    """Retourne (feature falsifiée, [{scenario, step, mutated}]). Falsifie le dernier step Then positif
-    ayant une valeur entre guillemets, dans chaque scénario."""
+def mutate_feature(text: str, skip: set[str] | None = None) -> tuple[str, list[dict]]:
+    """Retourne (feature falsifiée, [{scenario, step, mutated, ignored}]). Falsifie le dernier step Then positif
+    ayant une valeur entre guillemets, dans chaque scénario. `skip` : noms normalisés de scénarios à ne pas falsifier
+    (ceux qui échouent déjà : leur échec ne prouverait rien)."""
     lines = text.splitlines()
     names, target, kind, current = [], {}, "given", None
     for i, line in enumerate(lines):
@@ -53,10 +57,11 @@ def mutate_feature(text: str) -> tuple[str, list[dict]]:
     info = []
     for name in names:
         i = target[name]
+        ignored = i is not None and norm(name) in (skip or set())
         step = STEP_RE.match(lines[i]).group(2) if i is not None else None
-        if i is not None:
+        if i is not None and not ignored:
             lines[i] = QUOTED.sub(f'"{BOGUS}"', lines[i], count=1)
-        info.append({"scenario": name, "step": step, "mutated": i is not None})
+        info.append({"scenario": name, "step": step, "mutated": i is not None and not ignored, "ignored": ignored})
     return "\n".join(lines) + "\n", info
 
 
@@ -77,10 +82,17 @@ def run_negative(feature: Path, app: str) -> dict:
     steps_file = ROOT / "steps" / f"test_{stem}.py"
     if not steps_file.exists():
         raise SystemExit(f"{steps_file} introuvable : générez d'abord les steps.")
-    mutated, scenarios = mutate_feature(feature.read_text(encoding="utf-8"))
+    original = ROOT / "results" / f"run_{stem}.json"
+    failed_before = set()
+    if original.exists():           # un scénario déjà en échec ne peut pas prouver que son test détecte une erreur
+        failed_before = {norm(r["scenario"].removeprefix("test_"))
+                         for r in json.loads(original.read_text(encoding="utf-8"))["scenarios"] if r["status"] != "réussi"}
+    mutated, scenarios = mutate_feature(feature.read_text(encoding="utf-8"), failed_before)
     out = {"story": stem, "scenarios": []}
     if not any(s["mutated"] for s in scenarios):
-        out.update(mutables=0, detectes=0, survivants=0, indetermines=0, non_applicables=0, score_pct=None)
+        out["scenarios"] = [{**s, "statut": "ignoré (échec initial)" if s["ignored"] else "non mutable", "cause": ""} for s in scenarios]
+        out.update(mutables=0, detectes=0, survivants=0, indetermines=0, non_applicables=0,
+                   ignores=sum(s["ignored"] for s in scenarios), score_pct=None)
         return out
 
     mut_stem = f"_mut_{stem}"
@@ -101,13 +113,14 @@ def run_negative(feature: Path, app: str) -> dict:
     by_name = {norm(r["scenario"].removeprefix("test_")): r for r in summary["scenarios"]}
     for s in scenarios:
         result = by_name.get(norm(s["scenario"]))
-        status = classify(result) if s["mutated"] else "non mutable"
+        status = classify(result) if s["mutated"] else ("ignoré (échec initial)" if s["ignored"] else "non mutable")
         cause = (result or {}).get("cause", "")[:200] if status in ("indéterminé", "survivant") else ""
         out["scenarios"].append({**s, "statut": status, "cause": cause})
     count = lambda k: sum(s["statut"] == k for s in out["scenarios"])
-    mutables = sum(s["mutated"] for s in out["scenarios"]) - count("non applicable")
+    mutables = count("détecté") + count("survivant") + count("indéterminé")
     out.update(mutables=mutables, detectes=count("détecté"), survivants=count("survivant"),
                indetermines=count("indéterminé"), non_applicables=count("non applicable"),
+               ignores=count("ignoré (échec initial)"),
                score_pct=round(100 * count("détecté") / mutables, 1) if mutables else None)
     return out
 

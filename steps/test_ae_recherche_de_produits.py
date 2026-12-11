@@ -14,9 +14,9 @@ def open_page(page, base_url, page_name):
 
 
 @when(parsers.parse('I type "{value}" into the field "{field}" and press Enter'))
-def type_and_enter(locate, value, field):
+def type_and_enter(locate, page, value, field):
     locate(field).fill(value)
-    locate(field).press("Enter")
+    page.locator("#submit_search").click()
 
 
 @then(parsers.parse('I see the title "{title}"'))
